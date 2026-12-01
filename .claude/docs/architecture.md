@@ -35,7 +35,7 @@ Client components receive rendered output or plain data, never API access.
 | `/movies/all` | `CatalogBox` > `MovieBrowser` (reads `searchParams`): `CatalogToolbar` (`Sorting`, `Rating`) over `AllMovies` → `MovieGrid` | `getMovies` → `/movies?sort&rating&cursor`, paged by `loadMoreMovies` | `movies` |
 | `/movies/genres/[slug]` | `CatalogBox` > `GenreMovies` → `MovieGrid` | `getGenreMovies` → `/movies/:id/genre?cursor`, paged by `loadMoreGenreMovies` | `genre-movies` |
 | `/movies/genres/[slug]/top-ten` | `CatalogBox` > `TopTenMovies` | `getGenreTopTenMovies` → `/movies/:id/genre/top-10` | `genre-top-ten` |
-| `/movies/[id]` | `MovieDetailHero` (awaits `params` inside Suspense); `generateMetadata` sets the title | `getMovie` → `/movies/:id` (404 → `null` → `notFound()`) | `movie-detail` |
+| `/movies/[id]` | `MovieDetailHero` (awaits `params` inside Suspense); `generateMetadata` sets the title, falling back to the layout's "Movies" when the request fails | `getMovie` → `/movies/:id` (404 → `null` → `notFound()`) | `movie-detail` |
 | `/support` | `ContactSection` (`ContactForm` → `sendSupportMessage`), `FaqSection`, `FreeTrialBanner` | none yet | — |
 | `/subscriptions` | `PlansSection`, `PlanComparisonSection` (`#features`, the footer's "Features" link; `PlanComparisonTable` from `lg`, `PlanComparisonTabs` below), `FreeTrialBanner` | local only | — |
 
@@ -138,9 +138,9 @@ Being reorganised. Settled so far:
   `src/config/` is gone.
 - A type that other modules import goes in `src/types/`, in a file named after its module
   (`NavLink` and `FooterColumn` in `site-config.ts`) or after the feature it serves
-  (`TrendingMovie`, `NewRelease` and `MustWatch`, the Movies page carousel cards' shapes, in
-  `movie-carousel.ts`). A type used only in its own file stays there and isn't exported
-  (`SocialLink`). A feature folder keeps its own types in its `types.ts` (`MovieFilters` and
+  (`TrendingMovie`, `NewRelease`, `MustWatch` and `MovieHero`, the shapes the mappers in
+  `src/lib/to-movies.ts` return, in `convert-movie.ts`, which was `movie-carousel.ts`). A type
+  used only in its own file stays there and isn't exported (`SocialLink`). A feature folder keeps its own types in its `types.ts` (`MovieFilters` and
   `MoviesPage` in `src/features/browse-movies/`). `Genre` and the API response types still sit
   beside their code because the refactor hasn't reached them.
 - The API layer is in `src/api/`, moved from `src/lib/api/`: the Axios instance `api`
@@ -210,12 +210,16 @@ Being reorganised. Settled so far:
 - `src/lib/to-movies.ts` holds `toGenreTopCards` (it was `toGenreCards`, in
   `src/lib/top-genres.ts`), `toTrendingMovies` (from `src/lib/trending-movies.ts`),
   `toNewReleases` (from `src/lib/new-releases.ts`) and `toMustWatch` (from
-  `src/lib/must-watch.ts`). Their card shapes, `TrendingMovie`, `NewRelease` and `MustWatch`,
-  came in with them and then moved on to `src/types/movie-carousel.ts`. The placeholder
+  `src/lib/must-watch.ts`), and `toMovieHero` (from `src/lib/movie-detail.ts`). Their shapes,
+  `TrendingMovie`, `NewRelease`, `MustWatch` and `MovieHero`, are in
+  `src/types/convert-movie.ts` (the card shapes were in `src/types/movie-carousel.ts`). Both
+  files split the carousel code from the movie page's with a banner comment. The placeholder
   `trendingViews` moved in from `src/data/trending-views.ts`, unexported. The browse grids'
   mappers are in a file of the same name in their feature,
-  `src/features/browse-movies/lib/to-movies.ts` (below), and `toMovieHero` is still in
-  `src/lib/movie-detail.ts`.
+  `src/features/browse-movies/lib/to-movies.ts` (below).
+- The movie page's hero is in `src/components/pages/movies/detail/hero/`: `MovieDetailHero`,
+  `MovieDetailHeroSkeleton`, `MovieHeroFrame` and `MovieActions`, moved from `detail/`.
+  `parseMovieId` is still in `src/lib/movie-route.ts`.
 - `Device` is in `src/types/devices.ts`, split out of `src/data/devices.ts`, which keeps
   `devices`.
 - `featuredMovies` is in `src/data/movies-hero.ts` and its type, `HeroMovie`, in

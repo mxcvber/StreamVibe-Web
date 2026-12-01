@@ -52,10 +52,13 @@ export async function getTopInGenres(): Promise<CarouselTopInGenres[]> {
   data function or the component. Stars are `Math.round(voteAverage) / 2` (Figma draws only
   full, half and empty stars), and dates format with `timeZone: 'UTC'`.
 - `toGenreTopCards` drops a genre with fewer than four posters: its card's 2×2 mosaic needs
-  four. In the card shapes (`src/types/movie-carousel.ts`), `null` hides a chip: a movie with
+  four. In the card shapes (`src/types/convert-movie.ts`), `null` hides a chip: a movie with
   no runtime, or a trending card past the 20 `trendingViews` entries, which has no views.
   `TrendingMovie.runtime` carries `long` and `short` forms for the chip's narrow-card
   compaction (`design.md`).
+- `toMovieHero` takes the backdrop, or the poster for the few movies TMDB has no backdrop for,
+  both at `original`: the frame is up to 1596px wide, wider than any smaller size of either.
+  A `null` `overview` hides the overview.
 - Posters are TMDB paths. Build URLs with `tmdbPosterUrl` or `tmdbBackdropUrl`, at the smallest
   size that covers the tile at 2× DPR.
 

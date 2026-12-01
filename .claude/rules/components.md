@@ -63,6 +63,11 @@ paths:
   apart on `2xl`). Its ten placeholders are two desktop rows and exactly a top-ten list; the
   rank badge sits over the poster, so it needs none. `MovieBrowser` and `MovieBrowserFallback`
   share `flex flex-col gap-6 lg:gap-10 2xl:gap-12.5`. Change them together.
+- `MovieHeroFrame` is shared by `MovieDetailHero`, its error message and
+  `MovieDetailHeroSkeleton`, so the frame never shifts. The skeleton copies the hero's copy
+  block (gaps and `max-w-*`), the title's line (36px, 45px on `lg`, 57px on `2xl`), the
+  overview's two lines from `lg` (48px, 54px on `2xl`) and `MovieActions`' row: Play Now
+  (52px, 56px on `2xl`) and the `icon-lg` square (48px, 56px on `2xl`). Change them together.
 
 ## Accessibility
 
@@ -91,9 +96,9 @@ paths:
 - `ContactPosterBox`'s `sizes` is its tile width at each step: four columns and three 20px gaps
   in the mosaic's fixed width (300px, then 600 from `sm`, 340 from `lg`, 440 from `xl` and 600
   from `2xl`), so 60, 135, 70, 95 and 135px. Change it when a width or the gap changes.
-- `HeroSlide`'s `sizes` is the page container's width: `100vw` minus `Container`'s 16, 40 or
-  80px gutter on each side, and 1596px (`max-w-desktop`) from 1756px. Change it when the
-  gutters or the cap change.
+- `HeroSlide`'s and `MovieDetailHero`'s `sizes` (the same string) are the page container's
+  width: `100vw` minus `Container`'s 16, 40 or 80px gutter on each side, and 1596px
+  (`max-w-desktop`) from 1756px. Change both when the gutters or the cap change.
 - `MovieCard`'s `sizes` is the widest poster in each range of the grid: 236px on a 1920
   desktop, `20vw` from `lg` (276px just under 1536px), `30vw` from `md` and `45vw` below.
   `toCatalogMovies` asks TMDB for `w780`, since 276px at 2× is 552px and `w500` falls short.
@@ -110,3 +115,5 @@ paths:
 - `StarIcon`'s viewBox is the star's 14×14 Figma box, not the 14×13 export, so the star sits
   where the design puts it. Keep it on a re-export: `StarRating`'s half-star clip is measured
   against it (`styling.md`).
+- `BookmarkIcon` (heroicons-outline "bookmark") strokes at 2, not heroicons' 1.5, to match the
+  other hero icon buttons, which Figma draws at 2. Keep it on a re-export.

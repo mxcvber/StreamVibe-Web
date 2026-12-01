@@ -22,6 +22,8 @@ paths:
 - Imports: packages first, then `@/` imports, then relative ones. An `import type` stays in its
   source's group rather than moving to the top. The blank line between the groups is optional;
   match the file. Some newer files (the browse feature's) still put type imports first.
+- A file holding code for several features splits it with a full-width banner comment,
+  `//////// Detail Movie ////////` (`src/lib/to-movies.ts`, `src/types/convert-movie.ts`).
 - Import `cn` from `@/lib/utils`, not from the `cn` package that auto-import also offers: ours
   registers the px text sizes and section gaps (`styling.md`).
 - Put a blank line between sibling JSX elements (not inline ones within text), as `SiteHeader`
