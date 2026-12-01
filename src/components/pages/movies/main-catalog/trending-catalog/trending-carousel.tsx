@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react"
-import type { TrendingMovie } from "@/types/movie-carousel"
+import type { TrendingMovie } from "@/types/convert-movie"
 import { RowCarousel } from "@/components/shared/row-carousel/row-carousel"
 import { CarouselItem } from "@/components/shared/ui/carousel"
 import CardWrapper from "@/components/shared/card-wrapper"

@@ -1,4 +1,4 @@
-import type { TrendingMovie } from "@/types/movie-carousel"
+import type { TrendingMovie } from "@/types/convert-movie"
 import { connection } from "next/server"
 import { CatalogRowHeading } from "../catalog-row-heading"
 import { getTrendingNowMovies } from "@/api/carousel"

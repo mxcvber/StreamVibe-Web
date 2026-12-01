@@ -25,3 +25,12 @@ export type MustWatch = {
   stars: number
   votes: string
 }
+
+//////////////////////////////////////// Detail Movie ////////////////////////////////////////
+
+/** What the movie page's poster frame renders. */
+export type MovieHero = {
+  title: string
+  overview: string | null
+  imageUrl: string
+}

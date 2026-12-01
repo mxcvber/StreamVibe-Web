@@ -1,8 +1,14 @@
 import type { Genre } from "@/data/genres"
-import type { CarouselMustWatch, CarouselNewReleases, CarouselTopInGenres, CarouselTrendingNow } from "@/api/types"
-import type { MustWatch, NewRelease, TrendingMovie } from "@/types/movie-carousel"
+import type {
+  CarouselMustWatch,
+  CarouselNewReleases,
+  CarouselTopInGenres,
+  CarouselTrendingNow,
+  MovieDetail,
+} from "@/api/types"
+import type { MovieHero, MustWatch, NewRelease, TrendingMovie } from "@/types/convert-movie"
 import { slugify } from "@/lib/slugify"
-import { tmdbPosterUrl } from "@/lib/tmdb-image"
+import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image"
 import { formatCount, formatReleaseDate, formatRuntime } from "./format"
 
 const trendingViews: readonly number[] = [
@@ -52,4 +58,15 @@ export function toMustWatch(items: CarouselMustWatch[]): MustWatch[] {
     stars: Math.round(voteAverage) / 2,
     votes: formatCount(voteCount),
   }))
+}
+
+//////////////////////////////////////// Detail Movie ////////////////////////////////////////
+
+/** Maps the API's movie to the poster frame's shape. */
+export function toMovieHero({ title, overview, backdropPath, posterPath }: MovieDetail): MovieHero {
+  return {
+    title,
+    overview,
+    imageUrl: backdropPath ? tmdbBackdropUrl(backdropPath) : tmdbPosterUrl(posterPath, "original"),
+  }
 }

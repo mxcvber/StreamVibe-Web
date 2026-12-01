@@ -1,4 +1,4 @@
-import type { MustWatch } from "@/types/movie-carousel"
+import type { MustWatch } from "@/types/convert-movie"
 import { toMustWatch } from "@/lib/to-movies"
 import { connection } from "next/server"
 import { CatalogRowHeading } from "../catalog-row-heading"

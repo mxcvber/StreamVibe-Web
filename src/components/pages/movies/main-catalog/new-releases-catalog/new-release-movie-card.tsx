@@ -1,4 +1,4 @@
-import type { NewRelease } from "@/types/movie-carousel"
+import type { NewRelease } from "@/types/convert-movie"
 import { MovieCardPoster } from "../movie-card-poster"
 import { ReleaseDateChip } from "./release-date-chip"
 import { Fragment } from "react"

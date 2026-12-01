@@ -1,4 +1,4 @@
-import type { MustWatch } from "@/types/movie-carousel"
+import type { MustWatch } from "@/types/convert-movie"
 import { ClockIcon } from "@/components/icons/clock"
 import { MovieCardPoster } from "../movie-card-poster"
 import { MovieChip } from "../movie-chip"

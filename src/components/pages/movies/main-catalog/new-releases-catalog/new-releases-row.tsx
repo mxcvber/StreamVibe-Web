@@ -4,7 +4,7 @@ import { getNewReleases } from "@/api/carousel"
 import { CatalogRowMessage } from "../catalog-row-message"
 import { toNewReleases } from "@/lib/to-movies"
 import { NewReleasesCarousel } from "./new-releases-carousel"
-import type { NewRelease } from "@/types/movie-carousel"
+import type { NewRelease } from "@/types/convert-movie"
 
 const TITLE = "New Releases"
 

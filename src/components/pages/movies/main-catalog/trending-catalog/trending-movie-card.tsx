@@ -1,4 +1,4 @@
-import type { TrendingMovie } from "@/types/movie-carousel"
+import type { TrendingMovie } from "@/types/convert-movie"
 import { ClockIcon } from "@/components/icons/clock"
 import { EyeIcon } from "@/components/icons/eye"
 import { Fragment } from "react"
