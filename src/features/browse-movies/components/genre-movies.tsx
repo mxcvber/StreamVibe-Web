@@ -1,29 +1,20 @@
+import type { Genre } from "@/data/genres"
+import type { MoviesPage } from "../types"
 import { connection } from "next/server"
-
-import { loadMoreGenreMovies } from "@/features/browse-movies/actions"
 import { BrowseMessage } from "@/features/browse-movies/components/browse-message"
 import { MovieGrid } from "@/features/browse-movies/components/movie-grid"
-import type { Genre } from "@/data/genres"
-import { type MoviesPage, toMoviesPage } from "@/features/browse-movies/lib/to-movies"
 import { getGenreMovies } from "@/api/movies"
+import { toMoviesPage } from "../lib/to-movies"
+import { loadMoreGenreMovies } from "../actions"
 
-type GenreMoviesProps = {
+interface GenreMoviesProps {
   genre: Genre
 }
 
-/**
- * The first page of a genre's grid, newest first, read on the server;
- * `MovieGrid` loads the rest. Render it inside <Suspense> with
- * `MovieGridSkeleton`.
- *
- * Like `AllMovies`, `connection()` defers it to request time so `next build`
- * never calls the API, and the mapping runs inside the `try` so a malformed
- * item shows the message rather than failing the page.
- */
 export async function GenreMovies({ genre }: GenreMoviesProps) {
   await connection()
-
   let page: MoviesPage
+
   try {
     page = toMoviesPage(await getGenreMovies(genre.id))
   } catch (error) {

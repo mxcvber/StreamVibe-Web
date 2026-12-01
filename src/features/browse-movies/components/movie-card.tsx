@@ -1,50 +1,39 @@
-import { catalogMovieCardStyles as styles } from "@/features/browse-movies/components/browse-variants"
-// import { MovieCardLink } from "@/components/pages/movies/movie-card/movie-card-link"
+import type { CatalogMovie } from "@/features/browse-movies/types"
 import { MovieCardPoster } from "@/components/pages/movies/main-catalog/movie-card-poster"
 import { StarRating } from "@/components/shared/star-rating"
-import { cardBox } from "@/components/pages/movies/movie-variants"
 import { Card } from "@/components/shared/ui/card"
-import type { CatalogMovie } from "@/features/browse-movies/lib/to-movies"
 
-type CatalogMovieCardProps = {
+interface MovieCardProps {
   movie: CatalogMovie
-  /** The movie's place in a top-10 list, shown as a "#1" badge on the poster. */
   rank?: number
 }
 
-/**
- * An "All Movies" grid card: the poster over the title and a five-star
- * rating, read out as "Rated 4.5 out of 5". The title is clamped to one line,
- * with the full title in its tooltip. On a top-10 page the poster carries the
- * movie's rank, read out as "Rank #1" before the title.
- *
- * The card leads to the movie's page.
- *
- * No `'use client'`: the client `MovieGrid` imports it, and it holds no state.
- */
-export function CatalogMovieCard({ movie, rank }: CatalogMovieCardProps) {
+export function MovieCard({ movie, rank }: MovieCardProps) {
   return (
-    // <MovieCardLink id={movie.id}>
-    <Card className={cardBox}>
-      {/* No alt: the title below already names the link, and the poster's
-            alt would read it out twice. */}
-      <MovieCardPoster src={movie.posterUrl} alt="" sizes={styles.sizes} className={styles.poster}>
+    <Card className="gap-3 rounded-md p-2.75 lg:gap-4 lg:p-3.75 2xl:gap-5 2xl:rounded-lg 2xl:p-4.75">
+      <MovieCardPoster
+        src={movie.posterUrl}
+        alt=""
+        sizes="(min-width: 1536px) 236px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"
+        className="aspect-2/3 rounded-md 2xl:rounded-lg"
+      >
         {rank !== undefined && (
-          <p className={styles.rank}>
+          <p className="absolute top-2 left-2 rounded-lg bg-primary px-2 py-[6.5px] text-12 leading-none font-semibold 2xl:top-3 2xl:left-3 2xl:px-2.5 2xl:py-2 2xl:text-16">
             <span className="sr-only">Rank </span>#{rank}
           </p>
         )}
       </MovieCardPoster>
+
       <div className="flex flex-col gap-1.5 lg:gap-2">
-        <h3 title={movie.title} className={styles.title}>
+        <h3 title={movie.title} className="line-clamp-1 text-14 font-semibold lg:text-16 2xl:text-18">
           {movie.title}
         </h3>
+
         <p className="flex">
           <span className="sr-only">Rated {movie.stars} out of 5</span>
           <StarRating value={movie.stars} />
         </p>
       </div>
     </Card>
-    // </MovieCardLink>
   )
 }

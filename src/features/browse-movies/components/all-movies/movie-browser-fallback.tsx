@@ -1,15 +1,10 @@
-import { movieBrowserClassName } from '@/features/browse-movies/components/browse-variants'
-import { CatalogToolbar } from '@/features/browse-movies/components/all-movies/toolbar/catalog-toolbar'
-import { MovieGridSkeleton } from '@/features/browse-movies/components/movie-grid-skeleton'
-import { DEFAULT_MOVIE_SORT } from '@/features/browse-movies/lib/movie-filters'
+import { CatalogToolbar } from "@/features/browse-movies/components/all-movies/toolbar/catalog-toolbar"
+import { MovieGridSkeleton } from "@/features/browse-movies/components/movie-grid-skeleton"
+import { DEFAULT_MOVIE_SORT } from "@/features/browse-movies/types"
 
-/**
- * Stands in for `MovieBrowser` until the URL has been read: the real toolbar,
- * disabled in its default state, over the grid skeleton.
- */
 export function MovieBrowserFallback() {
   return (
-    <div className={movieBrowserClassName}>
+    <div className="flex flex-col gap-6 lg:gap-10 2xl:gap-12.5">
       <CatalogToolbar filters={{ sort: DEFAULT_MOVIE_SORT, rating: null }} disabled />
       <MovieGridSkeleton />
     </div>

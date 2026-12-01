@@ -1,33 +1,16 @@
-'use client'
+"use client"
 
-import { useState, useTransition } from 'react'
+import type { MoviesPage } from "@/features/browse-movies/types"
+import { useState, useTransition } from "react"
+import { BrowseMessage } from "@/features/browse-movies/components/browse-message"
+import { MovieCard } from "@/features/browse-movies/components/movie-card"
+import { Button } from "@/components/shared/ui/button"
 
-import { BrowseMessage } from '@/features/browse-movies/components/browse-message'
-import { movieGridClassName, movieGridItemClassName } from '@/features/browse-movies/components/browse-variants'
-import { CatalogMovieCard } from '@/features/browse-movies/components/movie-card'
-import { Button } from '@/components/shared/ui/button'
-import type { MoviesPage } from '@/features/browse-movies/lib/to-movies'
-import { cn } from '@/lib/utils'
-
-type MovieGridProps = {
-  /** The first page, rendered on the server. */
+interface MovieGridProps {
   initialPage: MoviesPage
-  /**
-   * The Server Action that loads the page after a cursor, bound by the server
-   * parent to whatever else the list needs (`loadMoreMovies.bind(null,
-   * filters)`, `loadMoreGenreMovies.bind(null, genreId)`).
-   */
   loadMoreAction: (cursor: number) => Promise<MoviesPage>
 }
 
-/**
- * A catalog grid ("All Movies", a genre's page) with a "Load more" button
- * that appends the next page through `loadMoreAction`. On "All Movies",
- * changing the sort or filter remounts the grid (its <Suspense> is keyed by
- * them), which starts it over from the first page. The button disappears on
- * the last page. If a page fails, the loaded cards stay and the button offers
- * a retry.
- */
 export function MovieGrid({ initialPage, loadMoreAction }: MovieGridProps) {
   const [movies, setMovies] = useState(initialPage.movies)
   const [cursor, setCursor] = useState(initialPage.nextCursor)
@@ -36,11 +19,12 @@ export function MovieGrid({ initialPage, loadMoreAction }: MovieGridProps) {
 
   function loadMore() {
     if (cursor === null) return
-
     setFailed(false)
+
     startTransition(async () => {
       try {
         const page = await loadMoreAction(cursor)
+
         // Updates after an `await` need their own transition to stay part of it.
         startTransition(() => {
           setMovies((loaded) => {
@@ -52,28 +36,30 @@ export function MovieGrid({ initialPage, loadMoreAction }: MovieGridProps) {
           setCursor(page.nextCursor)
         })
       } catch (error) {
-        console.error('Failed to load more movies', error)
+        console.error("Failed to load more movies", error)
         setFailed(true)
       }
     })
   }
 
   return (
-    <div className='flex flex-col items-center gap-6 lg:gap-10 2xl:gap-12.5'>
-      <ul className={cn('w-full', movieGridClassName)}>
+    <div className="flex flex-col items-center gap-6 lg:gap-10 2xl:gap-12.5">
+      <ul className="grid w-full grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5 2xl:grid-cols-5 2xl:gap-7.5">
         {movies.map((movie) => (
-          <li key={movie.id} className={movieGridItemClassName}>
-            <CatalogMovieCard movie={movie} />
+          <li key={movie.id} className="flex flex-col *:flex-1">
+            <MovieCard movie={movie} />
           </li>
         ))}
       </ul>
+
       {cursor !== null && (
-        <div className='flex flex-col items-center gap-3'>
-          <div aria-live='polite'>
+        <div className="flex flex-col items-center gap-3">
+          <div aria-live="polite">
             {failed && <BrowseMessage>We couldn&apos;t load more movies. Please try again.</BrowseMessage>}
           </div>
-          <Button variant='secondary' onClick={loadMore} disabled={isPending}>
-            {isPending ? 'Loading…' : failed ? 'Try again' : 'Load more'}
+
+          <Button variant="secondary" onClick={loadMore} disabled={isPending}>
+            {isPending ? "Loading…" : failed ? "Try again" : "Load more"}
           </Button>
         </div>
       )}
