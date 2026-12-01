@@ -4,25 +4,18 @@ import { Container } from "@/components/shared/container"
 import { MovieBrowser } from "@/features/browse-movies/components/all-movies/movie-browser"
 import { MovieBrowserFallback } from "@/features/browse-movies/components/all-movies/movie-browser-fallback"
 import { CatalogBox } from "@/components/shared/catalog-box"
-import { MoviesHero } from "@/components/pages/movies/hero/movies-hero"
 
 export const metadata: Metadata = {
   title: "All Movies",
 }
-
-const GRID_HEADING_ID = "all-movies-heading"
 
 export default function AllMoviesPage({ searchParams }: PageProps<"/movies/all">) {
   return (
     <Fragment>
       <h1 className="sr-only">All movies</h1>
 
-      <MoviesHero />
-
-      <section aria-labelledby={GRID_HEADING_ID} className="mt-20 lg:mt-25 2xl:mt-45">
-        <h2 id={GRID_HEADING_ID} className="sr-only">
-          Browse all movies
-        </h2>
+      <section className="mt-20 lg:mt-25 2xl:mt-45">
+        <h2 className="sr-only">Browse all movies</h2>
 
         <Container>
           <CatalogBox label="All Movies">
