@@ -1,7 +1,7 @@
-import { movieBrowserClassName } from '@/components/pages/movies/browse/browse-variants'
-import { CatalogToolbar } from '@/components/pages/movies/browse/catalog-toolbar'
-import { MovieGridSkeleton } from '@/components/pages/movies/browse/movie-grid-skeleton'
-import { DEFAULT_MOVIE_SORT } from '@/lib/movie-filters'
+import { movieBrowserClassName } from '@/features/browse-movies/components/browse-variants'
+import { CatalogToolbar } from '@/features/browse-movies/components/all-movies/toolbar/catalog-toolbar'
+import { MovieGridSkeleton } from '@/features/browse-movies/components/movie-grid-skeleton'
+import { DEFAULT_MOVIE_SORT } from '@/features/browse-movies/lib/movie-filters'
 
 /**
  * Stands in for `MovieBrowser` until the URL has been read: the real toolbar,

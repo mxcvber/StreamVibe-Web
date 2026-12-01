@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 
 import { Container } from "@/components/shared/container"
-import { MovieBrowser } from "@/components/pages/movies/browse/movie-browser"
-import { MovieBrowserFallback } from "@/components/pages/movies/browse/movie-browser-fallback"
+import { MovieBrowser } from "@/features/browse-movies/components/all-movies/movie-browser"
+import { MovieBrowserFallback } from "@/features/browse-movies/components/all-movies/movie-browser-fallback"
 import { CatalogBox } from "@/components/shared/catalog-box"
 import { MoviesHero } from "@/components/pages/movies/hero/movies-hero"
 

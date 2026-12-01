@@ -4,10 +4,10 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useOptimistic, useTransition } from 'react'
 
 import { StarIcon } from '@/components/icons/star'
-import { BrowseMessage } from '@/components/pages/movies/browse/browse-message'
-import { movieSortHints, movieSortLabels } from '@/components/pages/movies/browse/browse-variants'
+import { BrowseMessage } from '@/features/browse-movies/components/browse-message'
+import { movieSortHints, movieSortLabels } from '@/features/browse-movies/components/browse-variants'
 import { ToggleGroup, ToggleGroupItem } from '@/components/shared/ui/toggle-group'
-import { MOVIE_RATINGS, MOVIE_SORTS, type MovieFilters, movieFiltersSearch } from '@/lib/movie-filters'
+import { MOVIE_RATINGS, MOVIE_SORTS, type MovieFilters, movieFiltersSearch } from '@/features/browse-movies/lib/movie-filters'
 
 const SORT_LABEL_ID = 'movies-sort-label'
 const RATING_LABEL_ID = 'movies-rating-label'

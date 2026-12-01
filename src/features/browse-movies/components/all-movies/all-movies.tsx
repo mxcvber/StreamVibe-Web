@@ -1,11 +1,11 @@
 import { connection } from "next/server"
 
-import { loadMoreMovies } from "@/app/(pages)/movies/all/actions"
-import { BrowseMessage } from "@/components/pages/movies/browse/browse-message"
-import { MovieGrid } from "@/components/pages/movies/browse/movie-grid"
+import { loadMoreMovies } from "@/features/browse-movies/all-movies-actions"
+import { BrowseMessage } from "@/features/browse-movies/components/browse-message"
+import { MovieGrid } from "@/features/browse-movies/components/movie-grid"
 import { getMovies } from "@/api/movies"
-import { type MoviesPage, toMoviesPage } from "@/lib/catalog-movies"
-import { DEFAULT_MOVIE_SORT, type MovieFilters } from "@/lib/movie-filters"
+import { type MoviesPage, toMoviesPage } from "@/features/browse-movies/lib/to-movies"
+import { DEFAULT_MOVIE_SORT, type MovieFilters } from "@/features/browse-movies/lib/movie-filters"
 
 type AllMoviesProps = {
   filters: MovieFilters

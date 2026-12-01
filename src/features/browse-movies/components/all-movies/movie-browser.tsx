@@ -1,10 +1,10 @@
 import { Suspense } from 'react'
 
-import { AllMovies } from '@/components/pages/movies/browse/all-movies'
-import { movieBrowserClassName } from '@/components/pages/movies/browse/browse-variants'
-import { CatalogToolbar } from '@/components/pages/movies/browse/catalog-toolbar'
-import { MovieGridSkeleton } from '@/components/pages/movies/browse/movie-grid-skeleton'
-import { movieFiltersSearch, parseMovieFilters } from '@/lib/movie-filters'
+import { AllMovies } from '@/features/browse-movies/components/all-movies/all-movies'
+import { movieBrowserClassName } from '@/features/browse-movies/components/browse-variants'
+import { CatalogToolbar } from '@/features/browse-movies/components/all-movies/toolbar/catalog-toolbar'
+import { MovieGridSkeleton } from '@/features/browse-movies/components/movie-grid-skeleton'
+import { movieFiltersSearch, parseMovieFilters } from '@/features/browse-movies/lib/movie-filters'
 
 type MovieBrowserProps = {
   /** The page's searchParams, passed through unawaited. */

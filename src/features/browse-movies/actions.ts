@@ -2,7 +2,7 @@
 
 import { genres } from "@/data/genres"
 import { getGenreMovies } from "@/api/movies"
-import { type MoviesPage, toMoviesPage } from "@/lib/catalog-movies"
+import { type MoviesPage, toMoviesPage } from "@/features/browse-movies/lib/to-movies"
 
 /**
  * The page of a genre's grid after `cursor`, for its "Load more" button. A

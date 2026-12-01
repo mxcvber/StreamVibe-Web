@@ -1,4 +1,4 @@
-import type { MovieSort } from '@/lib/movie-filters'
+import type { MovieSort } from '@/features/browse-movies/lib/movie-filters'
 
 /**
  * Config for the "All Movies" page: the toolbar's labels and the grid card's

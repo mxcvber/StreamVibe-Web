@@ -1,8 +1,8 @@
 "use server"
 
 import { getMovies } from "@/api/movies"
-import { type MoviesPage, toMoviesPage } from "@/lib/catalog-movies"
-import { type MovieFilters, isMovieFilters } from "@/lib/movie-filters"
+import { type MoviesPage, toMoviesPage } from "@/features/browse-movies/lib/to-movies"
+import { type MovieFilters, isMovieFilters } from "@/features/browse-movies/lib/movie-filters"
 
 /**
  * The page of the "All Movies" grid after `cursor`, in the same sort and

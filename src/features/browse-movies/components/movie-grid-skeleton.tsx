@@ -1,4 +1,4 @@
-import { catalogMovieCardStyles as styles, movieGridClassName } from '@/components/pages/movies/browse/browse-variants'
+import { catalogMovieCardStyles as styles, movieGridClassName } from '@/features/browse-movies/components/browse-variants'
 import { cardBox } from '@/components/pages/movies/movie-variants'
 import { Card } from '@/components/shared/ui/card'
 import { Skeleton } from '@/components/shared/ui/skeleton'

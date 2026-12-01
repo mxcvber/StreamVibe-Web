@@ -1,10 +1,10 @@
 import { connection } from "next/server"
 
-import { loadMoreGenreMovies } from "@/app/(pages)/movies/genres/[slug]/actions"
-import { BrowseMessage } from "@/components/pages/movies/browse/browse-message"
-import { MovieGrid } from "@/components/pages/movies/browse/movie-grid"
+import { loadMoreGenreMovies } from "@/features/browse-movies/actions"
+import { BrowseMessage } from "@/features/browse-movies/components/browse-message"
+import { MovieGrid } from "@/features/browse-movies/components/movie-grid"
 import type { Genre } from "@/data/genres"
-import { type MoviesPage, toMoviesPage } from "@/lib/catalog-movies"
+import { type MoviesPage, toMoviesPage } from "@/features/browse-movies/lib/to-movies"
 import { getGenreMovies } from "@/api/movies"
 
 type GenreMoviesProps = {

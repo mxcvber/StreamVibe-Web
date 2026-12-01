@@ -5,7 +5,7 @@ import { cacheLife, cacheTag } from "next/cache"
 
 import { api } from "@/api/client"
 import type { MovieDetail, MovieList, TopTenMovie } from "@/api/types"
-import type { MovieFilters } from "@/lib/movie-filters"
+import type { MovieFilters } from "@/features/browse-movies/lib/movie-filters"
 
 type GetMoviesOptions = MovieFilters & {
   /** The previous page's `nextCursor`; omit it for the first page. */

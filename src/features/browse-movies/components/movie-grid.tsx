@@ -2,11 +2,11 @@
 
 import { useState, useTransition } from 'react'
 
-import { BrowseMessage } from '@/components/pages/movies/browse/browse-message'
-import { movieGridClassName, movieGridItemClassName } from '@/components/pages/movies/browse/browse-variants'
-import { CatalogMovieCard } from '@/components/pages/movies/browse/catalog-movie-card'
+import { BrowseMessage } from '@/features/browse-movies/components/browse-message'
+import { movieGridClassName, movieGridItemClassName } from '@/features/browse-movies/components/browse-variants'
+import { CatalogMovieCard } from '@/features/browse-movies/components/movie-card'
 import { Button } from '@/components/shared/ui/button'
-import type { MoviesPage } from '@/lib/catalog-movies'
+import type { MoviesPage } from '@/features/browse-movies/lib/to-movies'
 import { cn } from '@/lib/utils'
 
 type MovieGridProps = {
