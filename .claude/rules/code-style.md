@@ -12,15 +12,16 @@ paths:
 - `prettier-plugin-tailwindcss` sorts the classes in `className`, `@apply` and calls to the
   `tailwindFunctions` (`cn()`, `clsx()`, `cva()`) against `globals.css` (`tailwindStylesheet`).
 - Files Prettier hasn't formatted with this config yet keep an older style: single quotes in
-  most of `src`, semicolons in a few of `components/icons`. In those, match the file. The
+  about a third of `src`, semicolons in a few of `components/icons`. In those, match the file. The
   author's next save converts the whole file, so its diff mixes reformatting with the real
   change.
 - Import types with `import type`, or inline `type` in a mixed import. VS Code's auto-import
   leaves it out.
 - Name a props type with `interface`, not `type` (`PlanComparisonTableProps`). Older files
   still use `type`.
-- Imports: packages first, then `@/` imports. The blank line between the groups is optional;
-  match the file.
+- Imports: packages first, then `@/` imports, then relative ones. An `import type` stays in its
+  source's group rather than moving to the top. The blank line between the groups is optional;
+  match the file. Some newer files (the browse feature's) still put type imports first.
 - Import `cn` from `@/lib/utils`, not from the `cn` package that auto-import also offers: ours
   registers the px text sizes and section gaps (`styling.md`).
 - Put a blank line between sibling JSX elements (not inline ones within text), as `SiteHeader`

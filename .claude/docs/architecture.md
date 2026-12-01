@@ -11,9 +11,10 @@ The folder layout is being reorganised; see "Where things live".
   calls the API.
 - Data functions are cached per argument (`'use cache'` + `cacheLife('hours')` + `cacheTag`).
   Movie data changes only when the backend's TMDB import runs, so an hour is plenty;
-  `revalidateTag(tag, 'max')` refreshes a tag on demand. New Releases and Trending Now also
-  change as dates pass: the API compares release dates with each request's "today", so a movie
-  becomes eligible for either row within an hour of its release date.
+  `revalidateTag(tag, 'max')` refreshes a tag on demand. New Releases, Trending Now and the
+  genre pages (released movies only) also change as dates pass: the API compares release dates
+  with each request's "today", so a movie becomes eligible for any of them within an hour of
+  its release date.
 
 ## Data flow
 
@@ -31,9 +32,9 @@ Client components receive rendered output or plain data, never API access.
 | --- | --- | --- | --- |
 | `/` | `Hero`, `CategoriesSection`, `DevicesSection`, `FaqSection`, `PlansSection`, `FreeTrialBanner` | local only | — |
 | `/movies` | `MoviesHero`, then `MainCatalog` in a `CatalogBox`: `GenresRow` (local), `TopGenresRow`, `TrendingRow`, `NewReleasesRow`, `MustWatchRow` | `getTopInGenres` → `/carousel/top-in-genres`, `getTrendingNowMovies` → `/carousel/trending-now`, `getNewReleases` → `/carousel/new-releases`, `getMustWatchMovies` → `/carousel/must-watch` | `top-in-genres`, `trending-now`, `new-releases`, `must-watch` |
-| `/movies/all` | `MoviesHero`, `CatalogBox` > `MovieBrowser` (reads `searchParams`): `CatalogToolbar` over `AllMovies` → `MovieGrid` | `getMovies` → `/movies?sort&rating&cursor`, paged by `loadMoreMovies` | `movies` |
-| `/movies/genres/[slug]` | `MoviesHero`, `CatalogBox` > `GenreMovies` → `MovieGrid` | `getGenreMovies` → `/movies/:id/genre?cursor`, paged by `loadMoreGenreMovies` | `genre-movies` |
-| `/movies/genres/[slug]/top-10` | `MoviesHero`, `CatalogBox` > `TopTenMovies` | `getGenreTopTenMovies` → `/movies/:id/genre/top-10` | `genre-top-10` |
+| `/movies/all` | `CatalogBox` > `MovieBrowser` (reads `searchParams`): `CatalogToolbar` (`Sorting`, `Rating`) over `AllMovies` → `MovieGrid` | `getMovies` → `/movies?sort&rating&cursor`, paged by `loadMoreMovies` | `movies` |
+| `/movies/genres/[slug]` | `CatalogBox` > `GenreMovies` → `MovieGrid` | `getGenreMovies` → `/movies/:id/genre?cursor`, paged by `loadMoreGenreMovies` | `genre-movies` |
+| `/movies/genres/[slug]/top-ten` | `CatalogBox` > `TopTenMovies` | `getGenreTopTenMovies` → `/movies/:id/genre/top-10` | `genre-top-ten` |
 | `/movies/[id]` | `MovieDetailHero` (awaits `params` inside Suspense); `generateMetadata` sets the title | `getMovie` → `/movies/:id` (404 → `null` → `notFound()`) | `movie-detail` |
 | `/support` | `ContactSection` (`ContactForm` → `sendSupportMessage`), `FaqSection`, `FreeTrialBanner` | none yet | — |
 | `/subscriptions` | `PlansSection`, `PlanComparisonSection` (`#features`, the footer's "Features" link; `PlanComparisonTable` from `lg`, `PlanComparisonTabs` below), `FreeTrialBanner` | local only | — |
@@ -48,7 +49,8 @@ Client components receive rendered output or plain data, never API access.
 `'use client'` sits only where it's needed:
 - carousels: `Carousel`, `RowCarousel`, `HeroCarousel`, `CarouselProgress`, and the autoplay and
   reduced-motion hooks
-- `MovieGrid`, `CatalogToolbar`, `MainNav`, `MobileNav`
+- `MovieGrid`, `CatalogToolbar` (and `Sorting` and `Rating`, which only it imports), `MainNav`,
+  `MobileNav`
 - `ContactForm`, `FormContent` and the form's fields
 - the Radix-based primitives, and `Toaster`
 
@@ -62,17 +64,18 @@ Every card is a server component.
 - Cards: `GenreCard`, `TopGenresCard` (the "Top 10 In" card), `TrendingMovieCard`,
   `NewReleaseMovieCard` and `MustWatchMovieCard` render only their contents. Their carousels
   wrap each in `CardWrapper` (the `Link` and `Card`, with the hover border and focus ring) and
-  set its padding and `href`. `CatalogMovieCard` draws its own `Card`, with no link since
-  `MovieCardLink` was deleted (`state.md`). `MovieCardPoster` is every movie card's poster, and
-  `MovieChip` the Trending and Must-Watch cards' chips. `StarRating` draws the stars in
-  `RatingChip` (the Must-Watch rating pill) and `CatalogMovieCard`. `RatingChip` isn't a
+  set its padding and `href`. `MovieCard`, the browse grids' card, wraps itself in
+  `CardWrapper` (`/movies/<id>`), since no carousel does. `MovieCardPoster` is every movie
+  card's poster, and `MovieChip` the Trending and Must-Watch cards' chips. `StarRating` draws
+  the stars in `RatingChip` (the Must-Watch rating pill) and `MovieCard`. `RatingChip` isn't a
   `MovieChip`: that sizes every icon inside it to 20/24px, and the pill holds five 14/18px
   stars.
 - Backdrops: `PosterMosaic`. `Hero`, `FreeTrialBanner` and `ContactPosterBox` fill it with local
   art from `posterMosaic(rows, columns)`. `Hero` also passes `visible`, which shows only 2×4 of
   its 4×9 below `lg` and 3×6 below `2xl`. The genre cards pass their genre's four posters cast
   to `PosterSrc`: local art in `GenreCard`, TMDB URLs in `TopGenresCard`.
-- Lists: `MovieGrid` (paged), `TopTenMovies` (fixed), both laid out by `movieGridClassName`.
+- Lists: `MovieGrid` (paged) and `TopTenMovies` (fixed), laid out by the same literal grid
+  classes as `MovieGridSkeleton`.
 - Frames and messages: `CatalogBox`, `CatalogRowHeading`, `CatalogRowMessage`, `BrowseMessage`,
   `MovieHeroFrame`.
 - Skeletons: `CatalogRowSkeleton` (the shared row frame) and its wrappers
@@ -97,14 +100,11 @@ Every card is a server component.
 
 ## Patterns
 
-- **Variants files.** The browse grid's labels, classes and sizes live in `browse-variants.ts`,
-  and its server skeleton, `MovieGridSkeleton`, can import them because the file has no
-  `'use client'`. `movie-variants.ts` exports only `cardBox`, the card padding, gap and radius
-  that `CatalogMovieCard` and `MovieGridSkeleton` share. The rest of it is commented out, since
-  every Movies page row has moved out. The Movies page cards don't use a variants file:
-  `GenreCard`, `TopGenresCard`, `TrendingMovieCard`, `NewReleaseMovieCard` and
-  `MustWatchMovieCard` are separate components with literal classes. Nor does `PosterMosaic`,
-  which writes its reveal classes inline.
+- **Literal classes.** Components write their classes in the markup; `cva` variants exist only
+  in the shadcn primitives. Values several files share (the movie card box, the browse grid,
+  each skeleton's copy of its card) are repeated, and `components.md` lists the copies to
+  change together. Class sets reused across components are `@layer components` classes in
+  `globals.css`.
 - **`to*` mappers.** Plain functions turn an API DTO into a UI shape (`toTrendingMovies`,
   `toCatalogMovies`). Components never format API data, and data functions never shape it
   for the UI.
@@ -131,22 +131,23 @@ Every card is a server component.
 
 Being reorganised. Settled so far:
 - Every page except home is in the route group `src/app/(pages)/`, which URLs don't include.
-  Home stays at `src/app/page.tsx` beside the root layout and `globals.css`. The browse grids'
-  Server Actions sit beside their routes as `actions.ts`; the contact form's is in its feature
-  folder.
+  Home stays at `src/app/page.tsx` beside the root layout and `globals.css`. Server Actions sit
+  in their feature folder's `actions.ts`: the browse grids' in `src/features/browse-movies/`,
+  the contact form's in `src/features/contact-form/`.
 - Local data and the site config are in `src/data/` (`siteConfig` in `site-config.ts`).
   `src/config/` is gone.
 - A type that other modules import goes in `src/types/`, in a file named after its module
   (`NavLink` and `FooterColumn` in `site-config.ts`) or after the feature it serves
   (`TrendingMovie`, `NewRelease` and `MustWatch`, the Movies page carousel cards' shapes, in
   `movie-carousel.ts`). A type used only in its own file stays there and isn't exported
-  (`SocialLink`). `Genre`, `MoviesPage`, `MovieFilters` and the API response types still sit
+  (`SocialLink`). A feature folder keeps its own types in its `types.ts` (`MovieFilters` and
+  `MoviesPage` in `src/features/browse-movies/`). `Genre` and the API response types still sit
   beside their code because the refactor hasn't reached them.
 - The API layer is in `src/api/`, moved from `src/lib/api/`: the Axios instance `api`
   (`client.ts`), the data functions (`getTopInGenres` and the other carousel calls in
   `carousel.ts`; `getMovies`, `getMovie` and the other movie calls in `movies.ts`), the
-  response type aliases (`types.ts`) and the generated `schema.d.ts`. The `to*` mappers stay
-  in `src/lib/`.
+  response type aliases (`types.ts`) and the generated `schema.d.ts`. The carousel `to*`
+  mappers stay in `src/lib/`; the browse grids' are in their feature folder.
 - `src/components/shared/` holds `Container`, `CardWrapper` and `SectionHeading` at its root,
   the header (`SiteHeader`, `MainNav`, `MobileNav`) in `header/`, the footer (`SiteFooter`,
   `FooterLinkColumn`, `CopyrightYear`) in `footer/`, `RowCarousel` and `CarouselProgress` in
@@ -169,32 +170,28 @@ Being reorganised. Settled so far:
   `src/components/pages/movies/main-catalog/trending-catalog/`: `TrendingRow`,
   `TrendingRowSkeleton` (both from `src/components/movies/catalog/`), `TrendingMovieCard` (from
   `src/components/movies/movie-card/`) and the new `TrendingCarousel`, which wraps each card in
-  `CardWrapper` as `TopGenresCarousel` does. The row no longer goes through `MovieRow`, and
-  `movie-variants.ts` has no `trending` variant: its values are literal classes in the
-  carousel, the card and `TrendingRowSkeleton`. `MovieCardPoster` and `MovieChip` moved from
-  `src/components/movies/movie-card/` to `main-catalog/`, and the other movie cards,
-  `CatalogMovieCard` included, import them from there.
+  `CardWrapper` as `TopGenresCarousel` does. The row no longer goes through `MovieRow`, and its
+  values are literal classes in the carousel, the card and `TrendingRowSkeleton`.
+  `MovieCardPoster` and `MovieChip` moved from `src/components/movies/movie-card/` to
+  `main-catalog/`, and the other movie cards, `MovieCard` included, import them from there.
 - "New Releases" has its own folder too,
   `src/components/pages/movies/main-catalog/new-releases-catalog/`: `NewReleasesRow`,
   `NewReleasesRowSkeleton` (both from `src/components/movies/catalog/`), `NewReleaseMovieCard`
   and `ReleaseDateChip` (from `src/components/movies/movie-card/`), and the new
   `NewReleasesCarousel`, which wraps each card in `CardWrapper` as `TrendingCarousel` does, so
-  the cards link to `/movies/<id>` again. The row no longer goes through `MovieRow`, and the
-  `new-releases` entries in `movie-variants.ts` are commented out: their values are literal
-  classes in the carousel, the card and `NewReleasesRowSkeleton`.
+  the cards link to `/movies/<id>` again. The row no longer goes through `MovieRow`, and its
+  values are literal classes in the carousel, the card and `NewReleasesRowSkeleton`.
 - "Must - Watch Movies" has its own folder too,
   `src/components/pages/movies/main-catalog/must-watch-catalog/`: `MustWatchRow`,
   `MustWatchRowSkeleton` (both from `src/components/movies/catalog/`), `MustWatchMovieCard`
   and `RatingChip` (from `src/components/movies/movie-card/`), and the new `MustWatchCarousel`,
   which wraps each card in `CardWrapper`, so the cards link to `/movies/<id>` again. The
   heading's id is now `must-watch` (it was `movies-must-watch-heading`), matching the footer's
-  `/movies#must-watch` link. `StarRating`, which `RatingChip` and `CatalogMovieCard` both use,
-  moved from `src/components/movies/movie-card/` to `src/components/shared/`. With the last
-  row out, `MovieRow` and `MovieRowSkeleton` are deleted, and so are the
-  `src/components/pages/movies/catalog/` and `movie-card/` folders. `movie-variants.ts` keeps
-  only `cardBox`. `MovieCardVariant`, `movieRowCopy` and the class and option maps are
-  commented out, and their Must-Watch values are now literal classes in the carousel, the card
-  and `MustWatchRowSkeleton`.
+  `/movies#must-watch` link. `StarRating`, which `RatingChip` and `MovieCard` both use, moved
+  from `src/components/movies/movie-card/` to `src/components/shared/`. With the last row out,
+  `MovieRow` and `MovieRowSkeleton` are deleted, and so are the
+  `src/components/pages/movies/catalog/` and `movie-card/` folders. The row's values are
+  literal classes in the carousel, the card and `MustWatchRowSkeleton`.
 - `MainCatalog` (in `movies-catalog.tsx`; it was `MoviesCatalog`), `GenresRow`,
   `CatalogRowHeading` and `CatalogRowMessage` are in `src/components/pages/movies/main-catalog/`,
   and `CatalogBox`, which the browse pages also use, is in `src/components/shared/`. All five
@@ -215,8 +212,10 @@ Being reorganised. Settled so far:
   `toNewReleases` (from `src/lib/new-releases.ts`) and `toMustWatch` (from
   `src/lib/must-watch.ts`). Their card shapes, `TrendingMovie`, `NewRelease` and `MustWatch`,
   came in with them and then moved on to `src/types/movie-carousel.ts`. The placeholder
-  `trendingViews` moved in from `src/data/trending-views.ts`, unexported. The other `to*`
-  mappers are still in their own modules.
+  `trendingViews` moved in from `src/data/trending-views.ts`, unexported. The browse grids'
+  mappers are in a file of the same name in their feature,
+  `src/features/browse-movies/lib/to-movies.ts` (below), and `toMovieHero` is still in
+  `src/lib/movie-detail.ts`.
 - `Device` is in `src/types/devices.ts`, split out of `src/data/devices.ts`, which keeps
   `devices`.
 - `featuredMovies` is in `src/data/movies-hero.ts` and its type, `HeroMovie`, in
@@ -245,5 +244,24 @@ Being reorganised. Settled so far:
   renders `FormContent`, its markup. `PhoneSelect`, split out of `PhoneField`, is the country
   picker and holds `findCountry`. It came from `src/components/support/contact/`,
   `src/app/support/actions.ts`, `src/lib/support-message.ts` and `src/data/countries.ts`.
+- `src/features/browse-movies/` holds the "All Movies", genre and top-ten grids the same way:
+  - `actions.ts`: `loadMoreMovies` and `loadMoreGenreMovies`, which sat beside their routes.
+  - `types.ts`: `MovieFilters`, `MovieSort` and `MovieRating` with their constants
+    (`MOVIE_SORTS`, `MOVIE_RATINGS`, `DEFAULT_MOVIE_SORT`), `CatalogMovie`, `MoviesPage`,
+    `RankedMovie` and `ToolbarProps`.
+  - `lib/movie-filters.ts`: `parseMovieFilters`, `movieFiltersToSearch` (it was
+    `movieFiltersSearch`) and `isMovieFilters`.
+  - `lib/to-movies.ts`: `toCatalogMovies`, `toMoviesPage` and `toTopTenMovies`.
+  - `components/`: `GenreMovies`, `TopTenMovies`, `MovieGrid`, `MovieGridSkeleton`,
+    `BrowseMessage` and `MovieCard` (it was `CatalogMovieCard`). The "All Movies" pieces,
+    `AllMovies`, `MovieBrowser` and `MovieBrowserFallback`, are in `all-movies/`, and
+    `CatalogToolbar` is in `all-movies/toolbar/` with `Sorting` and `Rating`, split out of it.
+
+  They came from `src/components/pages/movies/browse/`, `src/lib/movie-filters.ts`,
+  `src/lib/catalog-movies.ts`, `src/lib/top-ten-movies.ts` and the routes' `actions.ts`.
+  `browse-variants.ts` and `movie-variants.ts` are deleted. Their values are literal classes,
+  `movieSortLabels` moved into `Sorting`, and `movieSortHints`' one hint is inline in
+  `CatalogToolbar`. The top-10 route is now `/movies/genres/[slug]/top-ten` and its cache tag
+  `genre-top-ten`; the API endpoint is still `/movies/:id/genre/top-10`.
 
 Until this section is complete, the old paths above map old locations to new ones.

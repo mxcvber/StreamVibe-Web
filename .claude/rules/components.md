@@ -6,21 +6,23 @@ paths:
 
 # Components
 
-## Variants files
+## Class strings
 
-- Keep per-variant maps (class strings, carousel options, sizes) out of the component file. Put
-  them in a sibling `*-variants.ts` (e.g. `movieSortLabels` in `browse-variants.ts`) and key
-  each one with the variant type via `satisfies Record<Variant, …>`. Then the component file holds only markup.
-- Leave out `'use client'` there so server components (skeletons) can import the same values.
-- Exceptions: shadcn files keep their `cva` definitions in place (`ui-primitives.md`), and
-  `PosterMosaic` writes its reveal classes inline, by the author's choice. Don't move them to a
-  variants file.
+- Components write their classes as literals in the markup. No component has a `*-variants.ts`
+  file: `cva` variants exist only in the shadcn primitives (`ui-primitives.md`).
+- A small per-variant map stays in the component that uses it, keyed with the variant type via
+  `satisfies Record<Variant, …>` (`movieSortLabels` in `Sorting`).
+- Values several files share are repeated as literals, and the rule that names them lists the
+  copies to change together (the skeletons below).
+- A class set several components apply goes in `globals.css`' `@layer components`
+  (`styling.md`).
 
 ## Server and client
 
 - Components are server components unless they need state, effects or browser APIs. Shared
-  pieces that a client component renders (`CatalogMovieCard` and `MovieCardPoster` inside
-  `MovieGrid`) have no `'use client'` and no state, so server rows use them too.
+  pieces that a client component renders (`MovieCard`, with `CardWrapper`, `MovieCardPoster`
+  and `StarRating`, inside `MovieGrid`) have no `'use client'` and no state, so server
+  components (`TopTenMovies`) use them too.
 - Function props are fine on a server component that calls them itself. Never pass them on to
   a client component: only rendered output crosses the boundary.
 
@@ -43,15 +45,24 @@ paths:
   `TopGenresRowSkeleton`: `TopGenresCarousel`'s slide widths and card padding, and
   `TopGenresCard`'s mosaic ratios and footer heights (the 25/32px badge, a 2/4px gap and the
   title's 24/30px line). `TrendingRowSkeleton`: `TrendingCarousel`'s track margin, slide widths
-  and card box (padding, gap and radius, the same values as `movie-variants.ts`' `cardBox`),
-  `TrendingMovieCard`'s poster ratios and radius, and `MovieChip`'s height (28px, 36px on
-  `2xl`). `NewReleasesRowSkeleton`: `NewReleasesCarousel`'s track margin, slide widths and card
-  box (`cardBox`'s values plus `items-center 2xl:items-stretch`), `NewReleaseMovieCard`'s
+  and card box (below), `TrendingMovieCard`'s poster ratios and radius, and `MovieChip`'s
+  height (28px, 36px on `2xl`). `NewReleasesRowSkeleton`: `NewReleasesCarousel`'s track margin,
+  slide widths and card box (plus `items-center 2xl:items-stretch`), `NewReleaseMovieCard`'s
   poster ratios and radius, and `ReleaseDateChip`'s height (30px, 36px on `2xl`).
-  `MustWatchRowSkeleton`: `MustWatchCarousel`'s track margin, slide widths and card box
-  (`cardBox`'s values), `MustWatchMovieCard`'s poster ratios and radius, and the heights of its
-  runtime `MovieChip` (32px, 36px on `2xl`) and `RatingChip` (30px, 33px on `2xl`). Change
-  them together.
+  `MustWatchRowSkeleton`: `MustWatchCarousel`'s track margin, slide widths and card box,
+  `MustWatchMovieCard`'s poster ratios and radius, and the heights of its runtime `MovieChip`
+  (32px, 36px on `2xl`) and `RatingChip` (30px, 33px on `2xl`). Change them together.
+- The movie card box (padding less the 1px border, gap and radius) is
+  `gap-3 rounded-md p-2.75 lg:gap-4 lg:p-3.75 2xl:gap-5 2xl:rounded-lg 2xl:p-4.75` in eight
+  places: `TrendingCarousel`, `NewReleasesCarousel`, `MustWatchCarousel` and `MovieCard`, and
+  their skeletons `TrendingRowSkeleton`, `NewReleasesRowSkeleton`, `MustWatchRowSkeleton` and
+  `MovieGridSkeleton`.
+- `MovieGridSkeleton` copies `MovieGrid`'s grid classes (`TopTenMovies` repeats them too),
+  the card box, `MovieCard`'s `aspect-2/3` poster and radius, the title's line (21px, 24px on
+  `lg`, 27px on `2xl`) and `StarRating`'s width (five 14px stars 1px apart, 18px stars 2px
+  apart on `2xl`). Its ten placeholders are two desktop rows and exactly a top-ten list; the
+  rank badge sits over the poster, so it needs none. `MovieBrowser` and `MovieBrowserFallback`
+  share `flex flex-col gap-6 lg:gap-10 2xl:gap-12.5`. Change them together.
 
 ## Accessibility
 
@@ -83,6 +94,9 @@ paths:
 - `HeroSlide`'s `sizes` is the page container's width: `100vw` minus `Container`'s 16, 40 or
   80px gutter on each side, and 1596px (`max-w-desktop`) from 1756px. Change it when the
   gutters or the cap change.
+- `MovieCard`'s `sizes` is the widest poster in each range of the grid: 236px on a 1920
+  desktop, `20vw` from `lg` (276px just under 1536px), `30vw` from `md` and `45vw` below.
+  `toCatalogMovies` asks TMDB for `w780`, since 276px at 2× is 552px and `w500` falls short.
 - `quality` must be one of `images.qualities` in `next.config.ts` (50, 75, 100); any other
   value is served at the closest one. `PosterMosaic` types its `quality` prop to that list.
   `FreeTrialBanner` uses 50 by the author's choice; at 75 its posters weigh about a third more.
@@ -93,3 +107,6 @@ paths:
 - The icon components are Figma SVG exports with colours replaced by `currentColor`, except
   `Logo` and `HeroPlayGraphic` (Figma's "Abstract Design"), which keep the design's colours.
   Re-export from Figma rather than editing path data by hand.
+- `StarIcon`'s viewBox is the star's 14×14 Figma box, not the 14×13 export, so the star sits
+  where the design puts it. Keep it on a re-export: `StarRating`'s half-star clip is measured
+  against it (`styling.md`).

@@ -38,7 +38,7 @@ Next 16.3.4 with React 19.2.8 contradicts Next 14/15 habits. When unsure about a
 - An unstable value such as `new Date()` fails the prerender unless it is cached
   (`CopyrightYear` uses `'use cache'` + `cacheLife('days')`).
 - A dynamic route's `generateStaticParams` must return at least one param; `[]` is a build
-  error. It covers only its own page, so `genres/[slug]/top-10` repeats the `[slug]` page's
+  error. It covers only its own page, so `genres/[slug]/top-ten` repeats the `[slug]` page's
   (the docs also allow declaring it once in a shared `[slug]/layout.tsx`).
 - `MainNav` and `MobileNav` call `usePathname()` outside `<Suspense>`. A dynamic route without
   `generateStaticParams` therefore fails the build, and dev reports

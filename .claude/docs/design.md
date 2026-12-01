@@ -29,8 +29,8 @@ URL they become `node-id=34-919`.
 | Support Page | `107:323` | `312:5165` | `315:5680` | `/support` |
 | Subscription Page | `109:844` | `315:6146` | `315:6595` | `/subscriptions` |
 
-`/movies/all` and the genre and top-10 pages have no artboards: they reuse the Movies page's
-hero and catalog box.
+`/movies/all` and the genre and top-ten pages have no artboards: they reuse the Movies page's
+catalog box, but not its hero (decided 2026-12-01).
 
 ## Deliberate deviations
 

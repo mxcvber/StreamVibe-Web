@@ -1,7 +1,6 @@
 ---
 paths:
   - src/**/*.tsx
-  - src/**/*-variants.ts
   - src/app/globals.css
   - src/lib/utils.ts
 ---
@@ -51,8 +50,8 @@ smaller at 1536 than at 1440.
   so it keeps its shape as the card shrinks.
 - Copy widths are the artboard's text box as `max-w-*`, not Figma's side padding.
 - `SiteHeader` floats over the page. A page without a hero reserves its height as top padding.
-- Class strings stay literal, since Tailwind can't see a class built at runtime. Per-variant
-  maps live in `*-variants.ts`.
+- Class strings stay literal, since Tailwind can't see a class built at runtime. Components
+  keep them in their markup (`components.md`).
 
 ## Techniques in use
 
@@ -89,12 +88,20 @@ smaller at 1536 than at 1440.
   the columns where they stack below `lg`.
 - `globals.css` keeps its reusable classes in `@layer components`: `.faq-divider`,
   `.subscription-cell-header` and `.subscription-cell-body` (`PlanComparisonTable`'s cells),
-  `.catalog-box-label` (`CatalogBox`'s pill, as a link or plain text), and
+  `.catalog-box-label` (`CatalogBox`'s pill, as a link or plain text),
   `.row-carousel-header` and `.row-carousel-controls` (`RowCarousel`'s heading row and
-  prev · dots · next box, shared with `CatalogRowSkeleton`). Tailwind orders that
-  layer before `@layer utilities`, so a utility beside a class overrides what the class sets,
-  as the pill link's `hover:bg-red-50` does. Put new classes there too: unlayered CSS beats
-  every utility whatever its specificity or order (Sonner's does, `ui-primitives.md`).
+  prev · dots · next box, shared with `CatalogRowSkeleton`), and `.catalog-toolbar-label` and
+  `.catalog-toolbar-item` (the "All Movies" toolbar's labels and toggle items, in `Sorting` and
+  `Rating`). Tailwind orders that layer before `@layer utilities`, so a utility beside a class
+  overrides what the class sets, as the pill link's `hover:bg-red-50` does. Put new classes
+  there too: unlayered CSS beats every utility whatever its specificity or order (Sonner's
+  does, `ui-primitives.md`).
+- The same layer order means such a class can't override a primitive's own utilities. `cn`
+  can't see the utilities inside a custom class, so it keeps both, and the utility wins. So
+  `.catalog-toolbar-item` marks every declaration that overrides `ToggleGroupItem`'s
+  `toggleVariants` important (`px-3!`, `2xl:h-10!`, `2xl:text-16!`,
+  `data-[state=on]:bg-black-15!`). `data-[state=on]:text-foreground` needs no `!`, since the
+  primitive sets no pressed text colour.
 - `PlanFeatureList` renders `planFeatures` in the table's order, and `grid-flow-row-dense`
   lifts Free Trial into the slot beside Price that the full-width Content and Devices rows
   leave empty. The phone card then matches the mobile artboard (Price | Free Trial, Content,

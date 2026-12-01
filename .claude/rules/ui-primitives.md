@@ -16,7 +16,8 @@ edits: before accepting an overwrite, check `git diff` on the file for the edits
 - Replace Tailwind text sizes (`text-sm`) with px tokens (`text-14`); the defaults are removed.
 - Check colours on the dark palette: `bg-muted` (Black/12) barely shows on Black/10 cards.
 - Keep the `cva` definitions in the file, as shadcn generates them, so CLI updates still diff
-  cleanly. This is an exception to `*-variants.ts` (`components.md`).
+  cleanly. `cva` lives only here; components outside `ui/` write literal classes
+  (`components.md`).
 
 ## Sizes live here
 

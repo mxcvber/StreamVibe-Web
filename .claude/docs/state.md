@@ -22,7 +22,7 @@ When it's done, sync the docs:
 
 ## Built
 
-`/`, `/movies`, `/movies/all`, `/movies/genres/[slug]`, `/movies/genres/[slug]/top-10`,
+`/`, `/movies`, `/movies/all`, `/movies/genres/[slug]`, `/movies/genres/[slug]/top-ten`,
 `/movies/[id]` (hero only), `/support` and `/subscriptions`.
 
 ## Placeholders waiting on the backend
@@ -52,9 +52,15 @@ movie endpoints so far.
 
 ## Known issues
 
-- `CatalogMovieCard` (the `/movies/all`, genre and top-10 grids) doesn't link to the movie
-  page: the trending move deleted `MovieCardLink` and left it commented out there. The Movies
-  page's movie cards link through `CardWrapper`.
+- `/movies/all`, the genre page and the top-ten page dropped `MoviesHero` (`design.md`), but
+  their section keeps the margin that spaced it from the hero, `mt-20 lg:mt-25 2xl:mt-45`.
+  That is roughly the floating header's own height below `2xl`, so `CatalogBox` starts right
+  under the header. `styling.md` has a page without a hero reserve the header's height as top
+  padding, as `/subscriptions` does (`pt-35.5 lg:pt-49.5 2xl:pt-55`).
+- Those three pages' `<section>`s have no accessible name, so they aren't region landmarks:
+  the move dropped their `aria-labelledby` and the `h2` ids it pointed at
+  (`all-movies-heading`, `genre-movies-heading`, `genre-top-ten-heading`). `components.md`
+  still asks for them.
 - `TopGenresRow`'s carousel region has no accessible name: its heading has no `id`, and the
   row no longer passes `aria-labelledby` (it pointed at a missing `movies-top-genres-heading`).
 - `/terms`, `/privacy` and `/cookies` (linked from the footer) return 404.
