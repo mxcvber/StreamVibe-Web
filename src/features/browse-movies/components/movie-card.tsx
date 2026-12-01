@@ -1,7 +1,7 @@
 import type { CatalogMovie } from "@/features/browse-movies/types"
 import { MovieCardPoster } from "@/components/pages/movies/main-catalog/movie-card-poster"
 import { StarRating } from "@/components/shared/star-rating"
-import { Card } from "@/components/shared/ui/card"
+import CardWrapper from "@/components/shared/card-wrapper"
 
 interface MovieCardProps {
   movie: CatalogMovie
@@ -10,7 +10,10 @@ interface MovieCardProps {
 
 export function MovieCard({ movie, rank }: MovieCardProps) {
   return (
-    <Card className="gap-3 rounded-md p-2.75 lg:gap-4 lg:p-3.75 2xl:gap-5 2xl:rounded-lg 2xl:p-4.75">
+    <CardWrapper
+      href={`/movies/${movie.id}`}
+      className="gap-3 rounded-md p-2.75 lg:gap-4 lg:p-3.75 2xl:gap-5 2xl:rounded-lg 2xl:p-4.75"
+    >
       <MovieCardPoster
         src={movie.posterUrl}
         alt=""
@@ -34,6 +37,6 @@ export function MovieCard({ movie, rank }: MovieCardProps) {
           <StarRating value={movie.stars} />
         </p>
       </div>
-    </Card>
+    </CardWrapper>
   )
 }

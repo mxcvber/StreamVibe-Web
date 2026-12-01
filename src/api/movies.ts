@@ -40,7 +40,7 @@ export async function getGenreMovies(genreId: number, cursor?: number): Promise<
 export async function getGenreTopTenMovies(genreId: number): Promise<TopTenMovie[]> {
   "use cache"
   cacheLife("hours")
-  cacheTag("genre-top-10")
+  cacheTag("genre-top-ten")
 
   const { data } = await api.get<TopTenMovie[]>(`/movies/${genreId}/genre/top-10`)
   return data

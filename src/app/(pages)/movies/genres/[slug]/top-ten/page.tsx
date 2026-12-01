@@ -15,12 +15,12 @@ export function generateStaticParams() {
   return genres.map(({ slug }) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: PageProps<"/movies/genres/[slug]/top-10">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/movies/genres/[slug]/top-ten">): Promise<Metadata> {
   const genre = findGenre((await params).slug)
   return genre ? { title: `Top 10 ${genre.name} Movies` } : {}
 }
 
-export default async function GenreTopTenPage({ params }: PageProps<"/movies/genres/[slug]/top-10">) {
+export default async function GenreTopTenPage({ params }: PageProps<"/movies/genres/[slug]/top-ten">) {
   const genre = findGenre((await params).slug)
   if (!genre) notFound()
 
