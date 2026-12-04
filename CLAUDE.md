@@ -44,10 +44,5 @@ choice is expensive to reverse, surface the trade-off instead of just picking on
   - `design.md`: before comparing with Figma (lists the deliberate deviations).
   - `state.md`: what's built, placeholders, what's missing, known issues.
 - A change that moves or renames something a rule or doc names updates them in the same change.
-
-## Refactor in progress (temporary)
-
-The author is restructuring folders and removing most comments, step by step. Before each
-commit they say what changed and where: read the diff (`git status`, `git diff`,
-`git diff --staged`) and bring the rules and docs in line with it. Rule `paths:` and doc
-references may lag; `.claude/docs/state.md` records the last sync.
+- Rule `paths:` globs leave out `(…)` and `[…]` (`src/app/**/movies/all/**`, not the `(pages)`
+  path); check one with `git ls-files ':(glob)<glob>'`.

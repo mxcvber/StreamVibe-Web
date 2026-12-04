@@ -14,6 +14,8 @@ paths:
   slides, and `CarouselProgress` under `lg`. Its `heading` should carry `flex-1`. Slides arrive
   as children, so the cards inside them stay server components. The heading → slides gap is the
   section spacing; the Movies page rows override it through `className`.
+- `Carousel` is a `role='region'`, which needs a name: the rows and `CategoriesSection` pass
+  `aria-labelledby` their heading's `id`, and `HeroCarousel` an `aria-label`.
 - The slide gutter is `pl-*` on every `CarouselItem` with a matching negative `-ml-*` on the
   track. Below `lg` each slide has a fixed basis that includes the gutter: the mobile card plus
   gutter at base (`basis-49.5` is the 178px genre card, `basis-63` the 232px "Top 10 In" card),

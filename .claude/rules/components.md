@@ -57,9 +57,8 @@ paths:
   places: `TrendingCarousel`, `NewReleasesCarousel`, `MustWatchCarousel` and `MovieCard`, and
   their skeletons `TrendingRowSkeleton`, `NewReleasesRowSkeleton`, `MustWatchRowSkeleton` and
   `MovieGridSkeleton`.
-- `MovieGridSkeleton` copies `MovieGrid`'s grid classes (`TopTenMovies` repeats them too, but
-  is still on `md:grid-cols-3` while the other two moved to `sm:grid-cols-3`),
-  the card box, `MovieCard`'s `aspect-2/3` poster and radius, the title's line (21px, 24px on
+- `MovieGridSkeleton` copies `MovieGrid`'s grid classes (`TopTenMovies` repeats them too), the
+  card box, `MovieCard`'s `aspect-2/3` poster and radius, the title's line (21px, 24px on
   `lg`, 27px on `2xl`) and `StarRating`'s width (five 14px stars 1px apart, 18px stars 2px
   apart on `2xl`). Its ten placeholders are two desktop rows and exactly a top-ten list; the
   rank badge sits over the poster, so it needs none. `MovieBrowser` and `MovieBrowserFallback`
@@ -75,12 +74,15 @@ paths:
 - Decorative images get `alt=''`, and so does a poster whose card title already names the link.
 - Chips and ratings read out through `sr-only` text ("Runtime: 1h 30min", "Rated 4.5 out of
   5"). `StarRating` is `aria-hidden`; the chip reads the value instead.
-- Status and error regions are always rendered (`role='status'`, `aria-live`), so a change is
-  announced.
+- A live region that changes in place is always rendered (`aria-live`, as `MovieGrid`'s retry
+  message), so a change is announced. `FieldError` mounts on error instead: its `role='alert'`
+  is announced on insertion.
 - Pages without a visible title have an `sr-only` `h1`.
 - A section that shares its page with other sections points `aria-labelledby` at its
-  heading's `id`, so it's a named region landmark. A page's only section needs no name, since
-  `main` already marks it (`/movies/all`, the genre and top-ten pages).
+  heading's `id` (a `HEADING_ID` constant, which `SectionHeading` takes as `titleId`), so it's
+  a named region landmark. A section whose only content is a named carousel leaves the name to
+  it (`CategoriesSection`, `MoviesHero`). A page's only section needs no name, since `main`
+  already marks it (`/movies/all`, the genre and top-ten pages).
 - `FaqAccordion` keeps its one `AccordionContent` outside the trigger. From `lg` the item is a
   grid that the `h3` and the button join as subgrids, so the button's box also covers the
   answer, which has `pointer-events-none` so clicks reach the button. Don't move the answer
@@ -110,9 +112,8 @@ paths:
   width: `100vw` minus `Container`'s 16, 40 or 80px gutter on each side, and 1596px
   (`max-w-desktop`) from 1756px. Change both when the gutters or the cap change.
 - `MovieCard`'s `sizes` is the widest poster in each range of the grid: 236px on a 1920
-  desktop, `20vw` from `lg` (276px just under 1536px), `30vw` from `md` and `45vw` below.
-  `MovieGrid` now has 3 columns from `sm`, so at 640–767px `sizes` still asks for `45vw` and
-  over-fetches. `toCatalogMovies` asks TMDB for `w780`, since 276px at 2× is 552px and `w500`
+  desktop, `20vw` from `lg` (276px just under 1536px), `30vw` from `sm` (three columns) and
+  `45vw` below. `toCatalogMovies` asks TMDB for `w780`, since 276px at 2× is 552px and `w500`
   falls short.
 - `quality` must be one of `images.qualities` in `next.config.ts` (50, 75, 100); any other
   value is served at the closest one. `PosterMosaic` types its `quality` prop to that list.

@@ -1,7 +1,7 @@
 # Architecture
 
-How the frontend fits together. It names symbols rather than paths, so search for any of them.
-The folder layout is being reorganised; see "Where things live".
+How the frontend fits together. It names symbols rather than paths, so search for any of them;
+"Where things live" maps the folders.
 
 ## Rendering model
 
@@ -41,6 +41,9 @@ Client components receive rendered output or plain data, never API access.
 
 - A genre slug resolves through `findGenre` (the local `genres` table) to the TMDB genre id the
   API expects. The API doesn't return genre names.
+- The footer's anchors (`siteConfig.footer`) point at ids on the pages: the home sections'
+  `categories`, `devices`, `pricing` and `faq`, the Movies rows' headings `genres`, `trending`,
+  `new-releases` and `must-watch`, and `/subscriptions#features`. Rename them together.
 - The root layout is `SiteHeader` (floating over the page), `<main>`, `SiteFooter` and
   Sonner's `Toaster`. `MoviesLayout` only sets the title template.
 
@@ -52,7 +55,7 @@ Client components receive rendered output or plain data, never API access.
 - `MovieGrid`, `CatalogToolbar` (and `Sorting` and `Rating`, which only it imports), `MainNav`,
   `MobileNav`
 - `ContactForm`, `FormContent` and the form's fields
-- the Radix-based primitives, and `Toaster`
+- the Radix-based primitives, `Field` (its `FieldError` uses `useMemo`) and `Toaster`
 
 Every card is a server component.
 
@@ -110,8 +113,7 @@ Every card is a server component.
   for the UI.
 - **One folder per row.** `TopGenresRow`, `TrendingRow`, `NewReleasesRow` and `MustWatchRow`
   each load, map and render their own error and empty states. Each row's carousel, card and
-  skeleton sit beside it in `main-catalog/<row>-catalog/`. The generic `MovieRow` that served
-  the last two is deleted.
+  skeleton sit beside it in `main-catalog/<row>-catalog/`; there is no generic row.
 - **Bound Server Action.** The server parent binds the list's arguments
   (`loadMoreMovies.bind(null, filters)`). `MovieGrid` only knows `loadMoreAction(cursor)`, so one
   grid serves every list.
@@ -121,7 +123,8 @@ Every card is a server component.
   of being copied into React state from effects.
 - **Container queries.** Cards are `@container`, so chips compact by card width, not
   viewport width.
-- **Caller-set CSS variables.** `PosterMosaic` reads `--mosaic-gap`, which the caller sets once.
+- **Caller-set CSS variables.** `PosterMosaic` reads `--mosaic-gap` (20px by default), which a
+  caller overrides once in its `className` (`Hero`, `GenreCard`, `TopGenresCard`).
 - **Pseudo-element hit areas.** `before:` and `after:` insets enlarge tap targets without
   moving the layout.
 - **`box-content` container.** `Container` keeps 1596px of content with the gutters outside
@@ -129,144 +132,40 @@ Every card is a server component.
 
 ## Where things live
 
-Being reorganised. Settled so far:
-- Every page except home is in the route group `src/app/(pages)/`, which URLs don't include.
-  Home stays at `src/app/page.tsx` beside the root layout and `globals.css`. Server Actions sit
-  in their feature folder's `actions.ts`: the browse grids' in `src/features/browse-movies/`,
-  the contact form's in `src/features/contact-form/`.
-- Local data and the site config are in `src/data/` (`siteConfig` in `site-config.ts`).
-  `src/config/` is gone.
+```text
+src/
+  app/          page.tsx (home), layout.tsx and globals.css; every other page in (pages)/
+  api/          the server-only API layer: client, data functions, response types
+  features/     self-contained features: browse-movies/, contact-form/
+  components/
+    icons/      the Figma SVG exports
+    shared/     components several pages use, with the shadcn primitives in ui/
+    pages/      components one page uses: home/, movies/, subscriptions/, support/
+  data/         local data and siteConfig
+  hooks/        the carousel hooks (autoplay, scrub, reduced motion)
+  lib/          cn, the carousel and movie page mappers, formatters and small helpers
+  types/        types other modules import
+```
+
+- `(pages)/` is a route group, so URLs don't include it. Home stays at `src/app/page.tsx`,
+  beside the root layout.
+- A feature folder holds what its feature needs: Server Actions in `actions.ts`, types in
+  `types.ts`, helpers in `lib/` and its `components/`. `browse-movies/` keeps the "All Movies"
+  pieces in `components/all-movies/` and the toolbar in `all-movies/toolbar/`; `contact-form/`
+  adds `schemas.ts` and `data.ts`.
+- `src/components/shared/` keeps single components at its root (`Container`, `CardWrapper`,
+  `CatalogBox`, `PosterMosaic`, `SectionHeading`, …) and groups the rest in `header/`,
+  `footer/`, `faq/`, `plans/`, `row-carousel/`, `genre-carousel/` and `ui/`, where
+  `components.json` points the shadcn CLI.
+- `src/components/pages/movies/` has `hero/` (the Movies hero), `detail/hero/` (the movie page)
+  and `main-catalog/`: `MainCatalog` (in `movies-catalog.tsx`), `GenresRow` and the pieces the
+  rows share, plus one folder per API row (`top-genres-catalog/`, `trending-catalog/`,
+  `new-releases-catalog/`, `must-watch-catalog/`) with its row, carousel, card and skeleton.
+  `pages/home/` keeps `DevicesSection` and `DeviceCard` in `devices/`.
 - A type that other modules import goes in `src/types/`, in a file named after its module
-  (`NavLink` and `FooterColumn` in `site-config.ts`) or after the feature it serves
-  (`TrendingMovie`, `NewRelease`, `MustWatch` and `MovieHero`, the shapes the mappers in
-  `src/lib/to-movies.ts` return, in `convert-movie.ts`, which was `movie-carousel.ts`). A type
-  used only in its own file stays there and isn't exported (`SocialLink`). A feature folder keeps its own types in its `types.ts` (`MovieFilters` and
-  `MoviesPage` in `src/features/browse-movies/`). `Genre` and the API response types still sit
-  beside their code because the refactor hasn't reached them.
-- The API layer is in `src/api/`, moved from `src/lib/api/`: the Axios instance `api`
-  (`client.ts`), the data functions (`getTopInGenres` and the other carousel calls in
-  `carousel.ts`; `getMovies`, `getMovie` and the other movie calls in `movies.ts`), the
-  response type aliases (`types.ts`) and the generated `schema.d.ts`. The carousel `to*`
-  mappers stay in `src/lib/`; the browse grids' are in their feature folder.
-- `src/components/shared/` holds `Container`, `CardWrapper` and `SectionHeading` at its root,
-  the header (`SiteHeader`, `MainNav`, and `MobileMenu`, the phone menu's drawer, with its
-  `MobileNav` links) in `header/`, the footer (`SiteFooter`, `FooterLinkColumn`,
-  `CopyrightYear`) in `footer/`, `RowCarousel` and `CarouselProgress` in `row-carousel/`,
-  `GenreCarousel` and `GenreCard` in `genre-carousel/`, and the shadcn primitives in `ui/`,
-  where `components.json` points the CLI. They came from
-  `src/components/layout/`, `src/components/ui/`, `src/components/carousel/` and
-  `src/components/genres/`. `CardWrapper` is the link and card the old `GenreCard` drew itself.
-- Components that belong to one page are grouped by page in `src/components/pages/`: `home/`,
-  `movies/`, `subscriptions/` and `support/` (`ContactSection`, `ContactPosterBox`). Components
-  several pages use are in `shared/`, and the icons in `icons/`. The page folders were
-  `src/components/home/`, `movies/`, `subscriptions/` and `support/contact/`, whose form is now
-  in `src/features/contact-form/`.
-- "Popular Top 10 In Genres" has its own folder,
-  `src/components/pages/movies/main-catalog/top-genres-catalog/`: `TopGenresRow`,
-  `TopGenresRowSkeleton` (both from `src/components/movies/catalog/`), and the "Top 10 In"
-  carousel and card only that row uses (`TopGenresCarousel`, `TopGenresCard`).
-  `genre-variants.ts` is gone: its values are literal classes in the two genre carousels, their
-  cards and `TopGenresRowSkeleton`.
-- "Trending Now" has its own folder too,
-  `src/components/pages/movies/main-catalog/trending-catalog/`: `TrendingRow`,
-  `TrendingRowSkeleton` (both from `src/components/movies/catalog/`), `TrendingMovieCard` (from
-  `src/components/movies/movie-card/`) and the new `TrendingCarousel`, which wraps each card in
-  `CardWrapper` as `TopGenresCarousel` does. The row no longer goes through `MovieRow`, and its
-  values are literal classes in the carousel, the card and `TrendingRowSkeleton`.
-  `MovieCardPoster` and `MovieChip` moved from `src/components/movies/movie-card/` to
-  `main-catalog/`, and the other movie cards, `MovieCard` included, import them from there.
-- "New Releases" has its own folder too,
-  `src/components/pages/movies/main-catalog/new-releases-catalog/`: `NewReleasesRow`,
-  `NewReleasesRowSkeleton` (both from `src/components/movies/catalog/`), `NewReleaseMovieCard`
-  and `ReleaseDateChip` (from `src/components/movies/movie-card/`), and the new
-  `NewReleasesCarousel`, which wraps each card in `CardWrapper` as `TrendingCarousel` does, so
-  the cards link to `/movies/<id>` again. The row no longer goes through `MovieRow`, and its
-  values are literal classes in the carousel, the card and `NewReleasesRowSkeleton`.
-- "Must - Watch Movies" has its own folder too,
-  `src/components/pages/movies/main-catalog/must-watch-catalog/`: `MustWatchRow`,
-  `MustWatchRowSkeleton` (both from `src/components/movies/catalog/`), `MustWatchMovieCard`
-  and `RatingChip` (from `src/components/movies/movie-card/`), and the new `MustWatchCarousel`,
-  which wraps each card in `CardWrapper`, so the cards link to `/movies/<id>` again. The
-  heading's id is now `must-watch` (it was `movies-must-watch-heading`), matching the footer's
-  `/movies#must-watch` link. `StarRating`, which `RatingChip` and `MovieCard` both use, moved
-  from `src/components/movies/movie-card/` to `src/components/shared/`. With the last row out,
-  `MovieRow` and `MovieRowSkeleton` are deleted, and so are the
-  `src/components/pages/movies/catalog/` and `movie-card/` folders. The row's values are
-  literal classes in the carousel, the card and `MustWatchRowSkeleton`.
-- `MainCatalog` (in `movies-catalog.tsx`; it was `MoviesCatalog`), `GenresRow`,
-  `CatalogRowHeading` and `CatalogRowMessage` are in `src/components/pages/movies/main-catalog/`,
-  and `CatalogBox`, which the browse pages also use, is in `src/components/shared/`. All five
-  came from `src/components/movies/catalog/`, and `CatalogBox`'s `pillClassName` is now the
-  `.catalog-box-label` class in `globals.css`.
-- `src/components/pages/home/` holds `Hero` and `CategoriesSection` at its root; the only
-  other home section, `DevicesSection`, is still in `devices/` with `DeviceCard`.
-  `CategoriesSection` came from `src/components/home/categories/`.
-- `PosterMosaic` is in `src/components/shared/`, `poster()` and `posterMosaic()` in
-  `src/lib/poster-mosaic.ts`, and `PosterSrc` in `src/types/poster-mosaic.ts`. They came from
-  `src/components/home/hero/` and `src/data/posters.ts`, where `heroPosterRows` is now
-  `posterMosaic(4, 9)`. `HeroPlayGraphic` came from `src/components/icons/abstract-design.tsx`.
-  The newer `mosaicRevealAt()` and `MosaicReveal` sit in the same lib and types files.
-- `findGenre` is in `src/lib/find-genre.ts`, split out of `src/data/genres.ts`, which keeps
-  `genres` and `Genre`.
-- `src/lib/to-movies.ts` holds `toGenreTopCards` (it was `toGenreCards`, in
-  `src/lib/top-genres.ts`), `toTrendingMovies` (from `src/lib/trending-movies.ts`),
-  `toNewReleases` (from `src/lib/new-releases.ts`) and `toMustWatch` (from
-  `src/lib/must-watch.ts`), and `toMovieHero` (from `src/lib/movie-detail.ts`). Their shapes,
-  `TrendingMovie`, `NewRelease`, `MustWatch` and `MovieHero`, are in
-  `src/types/convert-movie.ts` (the card shapes were in `src/types/movie-carousel.ts`). Both
-  files split the carousel code from the movie page's with a banner comment. The placeholder
-  `trendingViews` moved in from `src/data/trending-views.ts`, unexported. The browse grids'
-  mappers are in a file of the same name in their feature,
-  `src/features/browse-movies/lib/to-movies.ts` (below).
-- The movie page's hero is in `src/components/pages/movies/detail/hero/`: `MovieDetailHero`,
-  `MovieDetailHeroSkeleton`, `MovieHeroFrame` and `MovieActions`, moved from `detail/`.
-  `parseMovieId` is still in `src/lib/movie-route.ts`.
-- `Device` is in `src/types/devices.ts`, split out of `src/data/devices.ts`, which keeps
-  `devices`.
-- `featuredMovies` is in `src/data/movies-hero.ts` and its type, `HeroMovie`, in
-  `src/types/movies-hero.ts`. Both came from `src/data/movies.ts`, where the type was `Movie`
-  and had a `slug`.
-- `FaqSection` and `FaqAccordion` are in `src/components/shared/faq/`, moved from
-  `src/components/home/faq/`. `FaqItem` is in `src/types/faq.ts`, split out of
-  `src/data/faq.ts`, which keeps `faq`. `FAQ_DIVIDER` is now the `.faq-divider` class in
-  `globals.css`.
-- `PlansSection` and `PlanCard` are in `src/components/shared/plans/`, moved from
-  `src/components/home/plans/`. `Plan`, `PlanId` and `BillingPeriod` are in
-  `src/types/plans.ts`, and `formatPrice` is in `src/lib/format-price.ts`, both split out of
-  `src/data/plans.ts`, which keeps `plans` and `billingPeriods`.
-- `FreeTrialBanner` is in `src/components/shared/`, moved from
-  `src/components/home/free-trial/`.
-- `PlanComparisonSection`, `PlanComparisonTable`, `PlanComparisonTabs` and `PlanFeatureList`
-  are at the root of `src/components/pages/subscriptions/`, moved from
-  `src/components/subscriptions/comparison/`. The table's `headCellClassName` and
-  `bodyCellClassName` are now the `.subscription-cell-header` and `.subscription-cell-body`
-  classes in `globals.css`.
-- `src/features/contact-form/` holds the Support page's form, with its own Server Action,
-  schema, types and data rather than spreading them over `src/app/`, `src/lib/`, `src/types/`
-  and `src/data/`: `actions.ts` (`sendSupportMessage`), `schemas.ts` (`supportMessageSchema`
-  and its types), `types.ts` (`ContactFormControl`, `Country`), `data.ts` (`COUNTRY_CODES`,
-  `DEFAULT_COUNTRY`, `countries`) and `components/`. `ContactForm` holds the form state and
-  renders `FormContent`, its markup. `PhoneSelect`, split out of `PhoneField`, is the country
-  picker and holds `findCountry`. It came from `src/components/support/contact/`,
-  `src/app/support/actions.ts`, `src/lib/support-message.ts` and `src/data/countries.ts`.
-- `src/features/browse-movies/` holds the "All Movies", genre and top-ten grids the same way:
-  - `actions.ts`: `loadMoreMovies` and `loadMoreGenreMovies`, which sat beside their routes.
-  - `types.ts`: `MovieFilters`, `MovieSort` and `MovieRating` with their constants
-    (`MOVIE_SORTS`, `MOVIE_RATINGS`, `DEFAULT_MOVIE_SORT`), `CatalogMovie`, `MoviesPage`,
-    `RankedMovie` and `ToolbarProps`.
-  - `lib/movie-filters.ts`: `parseMovieFilters`, `movieFiltersToSearch` (it was
-    `movieFiltersSearch`) and `isMovieFilters`.
-  - `lib/to-movies.ts`: `toCatalogMovies`, `toMoviesPage` and `toTopTenMovies`.
-  - `components/`: `GenreMovies`, `TopTenMovies`, `MovieGrid`, `MovieGridSkeleton`,
-    `BrowseMessage` and `MovieCard` (it was `CatalogMovieCard`). The "All Movies" pieces,
-    `AllMovies`, `MovieBrowser` and `MovieBrowserFallback`, are in `all-movies/`, and
-    `CatalogToolbar` is in `all-movies/toolbar/` with `Sorting` and `Rating`, split out of it.
-
-  They came from `src/components/pages/movies/browse/`, `src/lib/movie-filters.ts`,
-  `src/lib/catalog-movies.ts`, `src/lib/top-ten-movies.ts` and the routes' `actions.ts`.
-  `browse-variants.ts` and `movie-variants.ts` are deleted. Their values are literal classes,
-  `movieSortLabels` moved into `Sorting`, and `movieSortHints`' one hint is inline in
-  `CatalogToolbar`. The top-10 route is now `/movies/genres/[slug]/top-ten` and its cache tag
-  `genre-top-ten`, and the API endpoint is now `/movies/:id/genre/top-ten` (it was `top-10`).
-
-Until this section is complete, the old paths above map old locations to new ones.
+  (`site-config.ts`, `plans.ts`) or the feature it serves (`convert-movie.ts`, the shapes
+  `src/lib/to-movies.ts` returns). Three kinds stay beside their code: `Genre` with `genres` in
+  `src/data/genres.ts`, the API response aliases in `src/api/types.ts`, and a feature's types in
+  its own `types.ts`. A type used only in its own file stays there, unexported (`SocialLink`).
+- The carousel and movie page `to*` mappers are in `src/lib/to-movies.ts`; the browse grids' are
+  in `src/features/browse-movies/lib/to-movies.ts`.

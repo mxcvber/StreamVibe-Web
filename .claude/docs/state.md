@@ -1,25 +1,7 @@
 # State
 
-**Docs synced to:** `bb937b5` (2026-10-27). To see what changed since:
-`git log --oneline bb937b5..HEAD` and `git diff -M --stat bb937b5 HEAD -- src`.
-
-## Refactor
-
-The author is restructuring folders and removing most comments, with no change in behaviour.
-Commit moves and renames separately from content edits, so git keeps detecting renames.
-
-When it's done, sync the docs:
-
-1. Map old paths to new with the old paths recorded in "Where things live".
-2. Re-scope each rule's `paths:` and check every glob still matches
-   (`git ls-files ':(glob)<glob>'`). Keep `(…)` and `[…]` out of globs
-   (`src/app/**/movies/all/**`, not `src/app/(pages)/movies/all/**`). Some glob libraries read
-   them as syntax, and git treats parentheses literally, so this check can't tell.
-3. Check every backticked symbol in `.claude/rules/` and `.claude/docs/` still exists; fix
-   renames.
-4. Re-check the rules' landmines against the new code.
-5. Write "Where things live" in `architecture.md`, and update the paths in Claude's memory.
-6. Update "Docs synced to", and remove the refactor notice from `CLAUDE.md`.
+**Docs synced to:** `32b8f21` (audited 2026-12-05). To see what changed since:
+`git log --oneline 32b8f21..HEAD` and `git diff -M --stat 32b8f21 HEAD -- src`.
 
 ## Built
 
@@ -56,7 +38,3 @@ movie endpoints so far.
 - `/terms`, `/privacy` and `/cookies` (linked from the footer) return 404.
 - The plan cards and the free-trial banner link to `/subscriptions?plan=…&trial=true`, and
   the page ignores both parameters.
-- `MovieGrid` and `MovieGridSkeleton` have 3 columns from `sm`, but `TopTenMovies` still steps
-  at `md` and `MovieCard`'s `sizes` still switches to `30vw` at 768px (`components.md`).
-- "The Avengers" in `featuredMovies` has the placeholder id `5` until its TMDB id is known, so
-  its Play Now doesn't reach the film.

@@ -58,9 +58,11 @@ asking.
   (600px from `sm`), and from `lg` it grows to fill the column beside the form. It centres a
   4×4 mosaic of posters 01–16 at a fixed size per step, `sm:` and `xl:` included. The
   artboards' box spans the column and shows the hero mosaic's first four columns at 97×122px
-  tiles (135×168 on desktop), as the version before the refactor reproduced them.
+  tiles (135×168 on desktop).
 - `PlanCard` keeps 16px padding below 375px. Figma's 24px would overflow the buttons on 360px
   phones.
+- The plan cards stay in one column, up to 550px wide, below 1300px, and sit three across from
+  1300px.
 - FAQ rows on phones have 24px above and below (decided 2026-12-03). The mobile artboard adds
   a 20px gutter beside each divider, 44px in all.
 - Must-watch shows 3 cards per page up to 1279px and 4 from 1280. The laptop artboard's 4
@@ -78,7 +80,8 @@ asking.
 **Content and labels**
 - Release dates use the short month ("30 Sept 2026"), because long months don't fit the cards.
   On narrow cards the "Released at" lead-in is screen-reader-only.
-- Trending and must-watch chips compact on narrow cards: no icons, and "1h 39m".
+- Trending and must-watch chips compact on narrow cards: they drop their icons, and Trending's
+  runtime shortens to "1h 39m".
 - Ratings round to half stars, because Figma draws only full, half and empty stars.
 - The movie page keeps only Play Now and the bookmark (no add, like or sound buttons), and the
   Movies hero only Play Now and the watchlist button (no like or sound). Both stay on one row
@@ -112,6 +115,6 @@ asking.
 **Approximations**
 - The device cards' red glow imitates the rendered design, because Figma's exported gradient
   was garbled.
-- The `surface` button's Black/15 hairline also covers the carousel arrows, which Figma draws
-  with Black/12. Over an image the difference is invisible.
+- The `surface` button's Black/15 hairline also covers the Movies hero's arrows, which Figma
+  draws with Black/12. Over an image the difference is invisible.
 - The nav pill's 8px padding is drawn as a 4px border plus 4px of padding.

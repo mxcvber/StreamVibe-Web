@@ -21,8 +21,9 @@ mobile-first onto Tailwind's default breakpoints:
 
 Use `md:` only for tablet tweaks, and `xl:` and `sm:` (640) only where a component needs an
 extra step: cards per carousel page, `PlanCard`'s padding, the Support poster box, the
-Movies hero's description, `Sorting`'s toggles (a 2×2 grid below `sm`) and `MovieGrid`'s 3
-columns from `sm`.
+Movies hero's description, `Sorting`'s toggles (a 2×2 grid below `sm`) and the browse grids' 3
+columns from `sm`. Two steps are arbitrary: `PlanCard`'s padding from 375px (`min-[375px]:`)
+and `PlansSection`'s three columns from 1300px (`min-[1300px]:`).
 `Container` caps content at 1596px with an 80px gutter from `lg`, which gives the desktop
 artboard's 162px gutter at 1920 by itself. Don't add a wider gutter at `2xl`: cards would be
 smaller at 1536 than at 1440.
@@ -81,7 +82,8 @@ smaller at 1536 than at 1440.
   each step, centred in the frame (`design.md`), and `FreeTrialBanner` uses 1596px
   (`min-w-desktop`) at every width. Don't fit it to the viewport, or the tiles squash. The home
   hero is the exception: below `2xl` its `visible` prop hides rows and columns, so its box spans
-  the viewport (at least 672px). Its gap is the `--mosaic-gap` variable, set once by the caller.
+  the viewport (at least 672px). Its gap is the `--mosaic-gap` variable, 20px unless the caller
+  sets it.
 - Fade art inside a rounded `overflow-hidden` box with a mask on the art (`mask-[…]`), not an
   opaque gradient laid over it. Where the box's edge falls between device pixels (browser zoom,
   125–150% display scaling), each layer is antialiased separately and the art leaks past the
@@ -105,7 +107,7 @@ smaller at 1536 than at 1440.
 - The same layer order means such a class can't override a primitive's own utilities. `cn`
   can't see the utilities inside a custom class, so it keeps both, and the utility wins. So
   `.catalog-toolbar-item` marks every declaration that overrides `ToggleGroupItem`'s
-  `toggleVariants` important (`px-3!`, `2xl:h-10!`, `2xl:text-16!`,
+  `toggleVariants` important (`px-3!`, `2xl:h-10!`, `2xl:px-4!`, `2xl:text-16!`,
   `data-[state=on]:bg-black-15!`). `data-[state=on]:text-foreground` needs no `!`, since the
   primitive sets no pressed text colour.
 - `PlanFeatureList` renders `planFeatures` in the table's order, and `grid-flow-row-dense`

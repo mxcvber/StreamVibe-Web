@@ -76,7 +76,7 @@ Reference implementation: `TopGenresRow`.
 - `notFound()` throws: call it outside the `try`, or the `catch` swallows it.
 - `TopGenresRow`, `TrendingRow`, `NewReleasesRow` and `MustWatchRow` each load, map and render
   their own states, and keep their carousel, card and skeleton in their own folder. There is no
-  generic row: `MovieRow` was deleted with the last row that used it.
+  generic row.
 - Parse URL input before it reaches the API, which answers anything invalid with a 400.
   `parseMovieFilters` falls back to the defaults, and `parseMovieId` rejects anything but a
   positive Postgres `integer`, so a bad id shows the not-found page instead of the load error.
