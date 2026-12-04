@@ -10,7 +10,7 @@ export function MovieDetailHeroSkeleton() {
       <div aria-hidden="true" className="relative flex w-full flex-col items-center gap-5 lg:gap-6 2xl:gap-7.5">
         <div className="flex w-full flex-col items-center gap-0.5 lg:max-w-250 2xl:max-w-298.5 2xl:gap-1">
           <Skeleton className="h-9 w-32 lg:h-11.25 lg:w-48 2xl:h-14.25 2xl:w-72" />
-          <Skeleton className="hidden h-14 w-full lg:block 2xl:h-16" />
+          <Skeleton className="hidden h-12 w-full lg:block 2xl:h-13.5" />
         </div>
 
         <div className="flex w-full items-center gap-5 md:w-auto">
