@@ -30,7 +30,7 @@ export const featuredMovies: HeroMovie[] = [
     backdropSrc: "/images/backdrops/avengers-age-of-ultron.webp",
   },
   {
-    id: 5,
+    id: 24428,
     title: "The Avengers",
     overview:
       "Earth's mightiest heroes must come together and learn to fight as a team if they are going to stop the mischievous Loki and his alien army from enslaving humanity.",
