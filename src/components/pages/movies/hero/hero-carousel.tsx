@@ -29,7 +29,7 @@ export function HeroCarousel({ movies }: { movies: HeroMovie[] }) {
       <CarouselContent className="ml-0">
         {movies.map((movie, index) => (
           <CarouselItem key={movie.id} className="pl-0">
-            <HeroSlide movie={movie} priority={index === 0} />
+            <HeroSlide movie={movie} eager={index === 0} />
           </CarouselItem>
         ))}
       </CarouselContent>

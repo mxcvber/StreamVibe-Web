@@ -4,17 +4,18 @@ import { HeroMovie } from "@/types/movies-hero"
 
 interface HeroSlideProps {
   movie: HeroMovie
-  priority?: boolean
+  eager?: boolean
 }
 
-export function HeroSlide({ movie, priority = false }: HeroSlideProps) {
+export function HeroSlide({ movie, eager = false }: HeroSlideProps) {
   return (
     <div className="relative flex h-117 flex-col items-center justify-end px-6 pt-6 pb-4 lg:h-177.25 lg:px-10 lg:pt-10 lg:pb-26 2xl:h-208.75 2xl:px-12.5 2xl:pt-12.5 2xl:pb-31.5">
       <Image
         src={movie.backdropSrc}
         alt=""
         fill
-        priority={priority}
+        loading={eager ? "eager" : undefined}
+        fetchPriority={eager ? "high" : undefined}
         sizes="(min-width: 1756px) 1596px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
         className="object-cover"
       />

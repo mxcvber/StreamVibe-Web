@@ -43,7 +43,8 @@ export async function MovieDetailHero({ params }: MovieDetailHeroProps) {
         src={movieHero.imageUrl}
         alt=""
         fill
-        priority
+        loading="eager"
+        fetchPriority="high"
         sizes="(min-width: 1756px) 1596px, (min-width: 1024px) calc(100vw - 160px), (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)"
         className="object-cover"
       />
