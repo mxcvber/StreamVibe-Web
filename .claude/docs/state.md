@@ -60,6 +60,3 @@ movie endpoints so far.
   at `md` and `MovieCard`'s `sizes` still switches to `30vw` at 768px (`components.md`).
 - "The Avengers" in `featuredMovies` has the placeholder id `5` until its TMDB id is known, so
   its Play Now doesn't reach the film.
-- `src/api/schema.d.ts` and `../api/openapi.json` still list `/movies/{id}/genre/top-10`,
-  though the API's controller and `getGenreTopTenMovies` use `top-ten`. Regenerate them:
-  `npm run openapi` in `../api`, then `npm run api:types`.

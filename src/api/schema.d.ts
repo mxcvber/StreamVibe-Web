@@ -116,7 +116,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/movies/{id}/genre/top-10": {
+    "/api/v1/movies/{id}/genre/top-ten": {
         parameters: {
             query?: never;
             header?: never;
@@ -311,7 +311,7 @@ export interface operations {
             query?: {
                 /** @description Movies per page. */
                 limit?: number;
-                sort?: "popular" | "top-rated" | "newest";
+                sort?: "popular" | "top-rated" | "newest" | "upcoming";
                 rating?: number;
                 /** @description The `nextCursor` of the previous page; omit it for the first page. */
                 cursor?: number;
