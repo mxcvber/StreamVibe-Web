@@ -42,7 +42,7 @@ export async function getGenreTopTenMovies(genreId: number): Promise<TopTenMovie
   cacheLife("hours")
   cacheTag("genre-top-ten")
 
-  const { data } = await api.get<TopTenMovie[]>(`/movies/${genreId}/genre/top-10`)
+  const { data } = await api.get<TopTenMovie[]>(`/movies/${genreId}/genre/top-ten`)
   return data
 }
 
