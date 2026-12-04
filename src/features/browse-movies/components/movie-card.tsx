@@ -19,7 +19,7 @@ export function MovieCard({ movie, rank, eager }: MovieCardProps) {
         src={movie.posterUrl}
         alt=""
         eager={eager}
-        sizes="(min-width: 1536px) 236px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"
+        sizes="(min-width: 1536px) 236px, (min-width: 1024px) 20vw, (min-width: 640px) 30vw, 45vw"
         className="aspect-2/3 rounded-md 2xl:rounded-lg"
       >
         {rank !== undefined && (

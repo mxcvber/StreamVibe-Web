@@ -26,7 +26,7 @@ export async function TopTenMovies({ genre }: TopTenMoviesProps) {
   }
 
   return (
-    <ol className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5 2xl:grid-cols-5 2xl:gap-7.5">
+    <ol className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5 2xl:grid-cols-5 2xl:gap-7.5">
       {movies.map((movie, index) => (
         <li key={movie.id} className="flex flex-col *:flex-1">
           <MovieCard movie={movie} rank={movie.rank} eager={index < EAGER_CARD_COUNT} />
