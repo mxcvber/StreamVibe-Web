@@ -4,9 +4,11 @@ import { Container } from '@/components/shared/container'
 import { Button } from '@/components/shared/ui/button'
 import { posterMosaic } from '@/lib/poster-mosaic'
 
+const HEADING_ID = 'free-trial-heading'
+
 export function FreeTrialBanner() {
   return (
-    <section>
+    <section aria-labelledby={HEADING_ID}>
       <Container>
         <div className='py-20 px-7.25 h-125 relative flex flex-col items-center gap-12.5 overflow-hidden rounded-lg border bg-black-06 text-center md:flex-row md:gap-25 md:text-left lg:px-14.75 2xl:px-19.75'>
           <div
@@ -22,7 +24,7 @@ export function FreeTrialBanner() {
           </div>
 
           <div className='relative flex flex-1 flex-col gap-2.5 2xl:gap-3.5'>
-            <h2 className='text-24 font-bold lg:text-28 2xl:text-48'>Start your free trial today!</h2>
+            <h2 id={HEADING_ID} className='text-24 font-bold lg:text-28 2xl:text-48'>Start your free trial today!</h2>
 
             <p className='text-14 text-muted-foreground lg:text-16 2xl:text-18'>
               This is a clear and concise call to action that encourages users to sign up for a free trial of

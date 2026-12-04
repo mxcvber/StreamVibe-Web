@@ -8,14 +8,17 @@ import { cn } from '@/lib/utils'
 
 const COLUMN_SIZE = 4
 
+const HEADING_ID = 'faq-heading'
+
 export function FaqSection() {
   const columns = [faq.slice(0, COLUMN_SIZE), faq.slice(COLUMN_SIZE)]
 
   return (
-    <section id='faq'>
+    <section id='faq' aria-labelledby={HEADING_ID}>
       <Container className='flex flex-col gap-section-mobile lg:gap-section-laptop 2xl:gap-section-desktop'>
         <div className='flex flex-col gap-5 md:flex-row md:items-end md:gap-25'>
           <SectionHeading
+            titleId={HEADING_ID}
             className='flex-1'
             titleClassName='max-lg:text-20'
             title='Frequently Asked Questions'

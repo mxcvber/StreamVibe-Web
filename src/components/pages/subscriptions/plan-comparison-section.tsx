@@ -3,11 +3,14 @@ import { SectionHeading } from "@/components/shared/section-heading"
 import { PlanComparisonTable } from "./plan-comparison-table"
 import { PlanComparisonTabs } from "./plan-comparison-tabs"
 
+const HEADING_ID = "features-heading"
+
 export function PlanComparisonSection() {
   return (
-    <section id="features">
+    <section id="features" aria-labelledby={HEADING_ID}>
       <Container className="flex flex-col gap-section-mobile lg:gap-section-laptop 2xl:gap-section-desktop">
         <SectionHeading
+          titleId={HEADING_ID}
           className="gap-2 lg:max-w-282.25 lg:gap-2.5 2xl:max-w-324.25"
           titleClassName="lg:text-38 2xl:text-48"
           title="Compare our plans and find the right one for you"

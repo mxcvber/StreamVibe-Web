@@ -3,11 +3,14 @@ import { SectionHeading } from "@/components/shared/section-heading"
 import { devices } from "@/data/devices"
 import { DeviceCard } from "./device-card"
 
+const HEADING_ID = "devices-heading"
+
 export function DevicesSection() {
   return (
-    <section id="devices">
+    <section id="devices" aria-labelledby={HEADING_ID}>
       <Container className="flex flex-col gap-section-mobile lg:gap-section-laptop 2xl:gap-section-desktop">
         <SectionHeading
+          titleId={HEADING_ID}
           className="lg:pr-37.5 2xl:pr-75"
           titleClassName="max-lg:text-20"
           title="We Provide you streaming experience across various devices."

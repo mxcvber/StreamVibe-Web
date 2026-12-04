@@ -4,13 +4,15 @@ import { SectionHeading } from '@/components/shared/section-heading'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shared/ui/tabs'
 import { billingPeriods, plans } from '@/data/plans'
 
+const HEADING_ID = 'pricing-heading'
+
 type PlansSectionProps = {
   titleClassName?: string
 }
 
 export function PlansSection({ titleClassName }: PlansSectionProps) {
   return (
-    <section id='pricing'>
+    <section id='pricing' aria-labelledby={HEADING_ID}>
       <Container>
         <Tabs
           defaultValue={billingPeriods[0].value}
@@ -18,6 +20,7 @@ export function PlansSection({ titleClassName }: PlansSectionProps) {
         >
           <div className='flex flex-col gap-5 md:flex-row md:items-end md:gap-25'>
             <SectionHeading
+              titleId={HEADING_ID}
               className='flex-1'
               titleClassName={titleClassName}
               title="Choose the plan that's right for you"
