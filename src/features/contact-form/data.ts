@@ -1,7 +1,7 @@
 import type { Country } from "./types"
 import { AU, BR, CA, DE, ES, FR, GB, JP, US, CN } from "country-flag-icons/react/3x2"
 
-export const COUNTRY_CODES = ["IN", "US", "GB", "CA", "AU", "DE", "FR", "ES", "BR", "JP", "CN"] as const
+export const COUNTRY_CODES = ["US", "GB", "CA", "AU", "DE", "FR", "ES", "BR", "JP", "CN"] as const
 
 export const DEFAULT_COUNTRY: Country["code"] = "CA"
 
