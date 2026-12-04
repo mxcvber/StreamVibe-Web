@@ -30,7 +30,7 @@ export function HeroSlide({ movie, eager = false }: HeroSlideProps) {
           </p>
         </div>
 
-        <HeroActions slug={movie.id} />
+        <HeroActions id={movie.id} />
       </div>
     </div>
   )

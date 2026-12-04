@@ -4,11 +4,11 @@ import { PlayIcon } from "@/components/icons/play"
 import { PlusIcon } from "@/components/icons/plus"
 import { Button } from "@/components/shared/ui/button"
 
-export function HeroActions({ slug }: { slug: HeroMovie["id"] }) {
+export function HeroActions({ id }: { id: HeroMovie["id"] }) {
   return (
     <div className="flex w-auto items-center gap-5">
       <Button asChild size="lg" className="w-auto">
-        <Link href={`/movies/${slug}`}>
+        <Link href={`/movies/${id}`}>
           <PlayIcon />
           Play Now
         </Link>
