@@ -2,7 +2,7 @@ import type { Genre } from '@/data/genres'
 import { ArrowRightIcon } from '@/components/icons/arrow-right'
 import { PosterMosaic } from '@/components/shared/poster-mosaic'
 import { PosterSrc } from '@/types/poster-mosaic'
-import { Fragment } from 'react/jsx-runtime'
+import { Fragment } from 'react'
 
 export function GenreCard({ genre }: { genre: Genre }) {
   const [a, b, c, d] = genre.posters as PosterSrc[]

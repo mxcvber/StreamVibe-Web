@@ -1,7 +1,7 @@
 import Link from "next/link"
 import React from "react"
 import { Card } from "./ui/card"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 interface CardWrapperProps {
   href: string

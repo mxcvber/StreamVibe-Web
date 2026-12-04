@@ -1,4 +1,4 @@
-import { Fragment } from "react/jsx-runtime"
+import { Fragment } from "react"
 import { ArrowRightIcon } from "@/components/icons/arrow-right"
 import { PosterMosaic } from "@/components/shared/poster-mosaic"
 import type { Genre } from "@/data/genres"
