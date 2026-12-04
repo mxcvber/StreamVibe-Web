@@ -23,10 +23,12 @@ Next 16.3.4 with React 19.2.8 contradicts Next 14/15 habits. When unsure about a
   `next build` fail. `experimental.turbopack` is top-level `turbopack: {}`.
 - `revalidateTag(tag, profile)` needs both arguments. `cacheLife`, `cacheTag`, `updateTag()` and
   `refresh()` are stable imports from `next/cache`.
-- next/image: `priority` is deprecated (the docs prefer `loading='eager'` to its replacement,
-  `preload`), `minimumCacheTTL` is 4 hours, and `remotePatterns` replaces `domains`
-  (`image.tmdb.org` is already allowed). `images.qualities` defaults to `[75]`; ours is
-  `[50, 75, 100]`, and `PosterMosaic`'s `quality` type mirrors it.
+- next/image: `priority` is deprecated. It behaved like its replacement `preload` (a `<head>`
+  preload link plus eager loading) and never set `fetchPriority`; the docs prefer
+  `loading='eager'` or `fetchPriority='high'` to `preload`. `minimumCacheTTL` is 4 hours, and
+  `remotePatterns` replaces `domains` (`image.tmdb.org` is already allowed).
+  `images.qualities` defaults to `[75]`; ours is `[50, 75, 100]`, and `PosterMosaic`'s
+  `quality` type mirrors it.
 - Parallel routes need a `default.js` per slot. AMP, `serverRuntimeConfig`,
   `publicRuntimeConfig` and `experimental.ppr` are gone. Smooth scrolling on navigation needs
   `data-scroll-behavior="smooth"` on `<html>`. Node >= 20.9.
@@ -40,12 +42,10 @@ Next 16.3.4 with React 19.2.8 contradicts Next 14/15 habits. When unsure about a
 - A dynamic route's `generateStaticParams` must return at least one param; `[]` is a build
   error. It covers only its own page, so `genres/[slug]/top-ten` repeats the `[slug]` page's
   (the docs also allow declaring it once in a shared `[slug]/layout.tsx`).
-- `MainNav` and `MobileNav` call `usePathname()` outside `<Suspense>`. A dynamic route without
-  `generateStaticParams` therefore fails the build, and dev reports
-  `blocking-prerender-client-hook` for every param it doesn't list. `/movies/[id]` can't list
-  its ids, so it returns one known id (19995) and exports `instant = false`, which only relaxes
-  dev-time validation. A new `[param]` route needs the same until the navs are wrapped in
-  `<Suspense>`, which is still undecided (`.claude/docs/state.md`).
+- `MainNav` and `MobileNav` read `usePathname()` inside `<Suspense>`, so a dynamic route
+  needs no `generateStaticParams` just for the header: on a param the build doesn't know, the
+  shell gets the nav with no active link. A new client component that reads the URL in the root
+  layout needs the same boundary, or every such route fails the build.
 - A layout that sets `title` must repeat `template` (`MoviesLayout`): a plain string drops the
   root layout's template for every page below it.
 

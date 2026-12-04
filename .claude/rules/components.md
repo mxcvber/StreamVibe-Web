@@ -57,7 +57,8 @@ paths:
   places: `TrendingCarousel`, `NewReleasesCarousel`, `MustWatchCarousel` and `MovieCard`, and
   their skeletons `TrendingRowSkeleton`, `NewReleasesRowSkeleton`, `MustWatchRowSkeleton` and
   `MovieGridSkeleton`.
-- `MovieGridSkeleton` copies `MovieGrid`'s grid classes (`TopTenMovies` repeats them too),
+- `MovieGridSkeleton` copies `MovieGrid`'s grid classes (`TopTenMovies` repeats them too, but
+  is still on `md:grid-cols-3` while the other two moved to `sm:grid-cols-3`),
   the card box, `MovieCard`'s `aspect-2/3` poster and radius, the title's line (21px, 24px on
   `lg`, 27px on `2xl`) and `StarRating`'s width (five 14px stars 1px apart, 18px stars 2px
   apart on `2xl`). Its ten placeholders are two desktop rows and exactly a top-ten list; the
@@ -76,13 +77,22 @@ paths:
   5"). `StarRating` is `aria-hidden`; the chip reads the value instead.
 - Status and error regions are always rendered (`role='status'`, `aria-live`), so a change is
   announced.
-- Pages without a visible title have an `sr-only` `h1`. Sections point `aria-labelledby` at
-  their heading's `id`.
+- Pages without a visible title have an `sr-only` `h1`.
+- A section that shares its page with other sections points `aria-labelledby` at its
+  heading's `id`, so it's a named region landmark. A page's only section needs no name, since
+  `main` already marks it (`/movies/all`, the genre and top-ten pages).
+- `FaqAccordion` keeps its one `AccordionContent` outside the trigger. From `lg` the item is a
+  grid that the `h3` and the button join as subgrids, so the button's box also covers the
+  answer, which has `pointer-events-none` so clicks reach the button. Don't move the answer
+  back into the `<button>`: that puts `div`s inside it and adds the answer to its accessible
+  name.
 
 ## Images
 
-- Above-the-fold images take `loading='eager'` (the home `Hero`, `ContactPosterBox`); Next 16
-  deprecates `priority`.
+- Above-the-fold images take `loading='eager'` (the home `Hero`, `ContactPosterBox`). A page's
+  LCP image also takes `fetchPriority='high'` (`HeroSlide`'s first slide, `MovieDetailHero`).
+  `MovieCardPoster` takes `eager` for the same purpose. Don't use `priority` (deprecated in
+  Next 16) or `preload`.
 - An image hidden with `display: none` still downloads if it's eager, but not if it's lazy. So
   `PosterMosaic` loads every tile its `visible` prop hides at the base breakpoint lazily,
   whatever `loading` says, and the hero's `loading='eager'` reaches only the 2×4 tiles shown at
@@ -101,7 +111,9 @@ paths:
   (`max-w-desktop`) from 1756px. Change both when the gutters or the cap change.
 - `MovieCard`'s `sizes` is the widest poster in each range of the grid: 236px on a 1920
   desktop, `20vw` from `lg` (276px just under 1536px), `30vw` from `md` and `45vw` below.
-  `toCatalogMovies` asks TMDB for `w780`, since 276px at 2× is 552px and `w500` falls short.
+  `MovieGrid` now has 3 columns from `sm`, so at 640–767px `sizes` still asks for `45vw` and
+  over-fetches. `toCatalogMovies` asks TMDB for `w780`, since 276px at 2× is 552px and `w500`
+  falls short.
 - `quality` must be one of `images.qualities` in `next.config.ts` (50, 75, 100); any other
   value is served at the closest one. `PosterMosaic` types its `quality` prop to that list.
   `FreeTrialBanner` uses 50 by the author's choice; at 75 its posters weigh about a third more.

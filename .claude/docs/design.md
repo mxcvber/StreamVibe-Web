@@ -61,8 +61,11 @@ asking.
   tiles (135×168 on desktop), as the version before the refactor reproduced them.
 - `PlanCard` keeps 16px padding below 375px. Figma's 24px would overflow the buttons on 360px
   phones.
+- FAQ rows on phones have 24px above and below (decided 2026-12-03). The mobile artboard adds
+  a 20px gutter beside each divider, 44px in all.
 - Must-watch shows 3 cards per page up to 1279px and 4 from 1280. The laptop artboard's 4
-  leave the chips no room below about 1300px. Plain genre cards show 4 from `lg` and 5 from `xl`.
+  leave the chips no room below about 1300px. Plain genre cards, Trending and New Releases show
+  4 from `lg` and 5 from `xl`; Top Genres shows 3 from `lg` and 4 from `xl`.
 - The home hero's poster mosaic is 2×4 below `lg` and 3×6 below `2xl` (decided 2026-10-31),
   not the artboards' 4×9, so smaller screens download only the posters they show. Below `lg`
   its box is at least 672px wide, so phones crop the outer columns.
@@ -73,8 +76,6 @@ asking.
   right of centre.
 
 **Content and labels**
-- The `newest` sort reads "Upcoming", with a hint, because the API returns unreleased movies,
-  soonest first.
 - Release dates use the short month ("30 Sept 2026"), because long months don't fit the cards.
   On narrow cards the "Released at" lead-in is screen-reader-only.
 - Trending and must-watch chips compact on narrow cards: no icons, and "1h 39m".

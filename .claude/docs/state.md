@@ -9,6 +9,7 @@ The author is restructuring folders and removing most comments, with no change i
 Commit moves and renames separately from content edits, so git keeps detecting renames.
 
 When it's done, sync the docs:
+
 1. Map old paths to new with the old paths recorded in "Where things live".
 2. Re-scope each rule's `paths:` and check every glob still matches
    (`git ls-files ':(glob)<glob>'`). Keep `(…)` and `[…]` out of globs
@@ -28,8 +29,7 @@ When it's done, sync the docs:
 ## Placeholders waiting on the backend
 
 - `featuredMovies` (the Movies hero) uses local backdrops and copy. Its Play Now links to
-  `/movies/<id>`, but the ids are placeholders (1–5), not the films' TMDB ids, so the links
-  don't reach these films. It needs a featured endpoint.
+  `/movies/<id>` with the films' TMDB ids. It needs a featured endpoint.
 - `trendingViews` holds fixed view counts until plays are tracked.
 - The genre cards on the home page and in "Our Genres" use local poster art. "Popular Top 10 In
   Genres" already uses the API.
@@ -45,6 +45,7 @@ Seen in the code or in Figma; StreamVibe is movies only, so the Figma Shows page
 scope (`design.md`). The order is the author's call. The backend schema already models users,
 reviews, watchlist items, plans and subscriptions, but the API serves only the carousel and
 movie endpoints so far.
+
 - Movie page sections: description, cast, reviews and details. `getMovie` already returns
   everything but reviews (cast, crew, genres, budget, revenue, ratings).
 - Auth (`proxy.ts`), subscriptions with Stripe (owned by the backend), search and
@@ -52,32 +53,13 @@ movie endpoints so far.
 
 ## Known issues
 
-- `/movies/all`, the genre page and the top-ten page dropped `MoviesHero` (`design.md`), but
-  their section keeps the margin that spaced it from the hero, `mt-20 lg:mt-25 2xl:mt-45`.
-  That is roughly the floating header's own height below `2xl`, so `CatalogBox` starts right
-  under the header. `styling.md` has a page without a hero reserve the header's height as top
-  padding, as `/subscriptions` does (`pt-35.5 lg:pt-49.5 2xl:pt-55`).
-- Those three pages' `<section>`s have no accessible name, so they aren't region landmarks:
-  the move dropped their `aria-labelledby` and the `h2` ids it pointed at
-  (`all-movies-heading`, `genre-movies-heading`, `genre-top-ten-heading`). `components.md`
-  still asks for them.
-- `TopGenresRow`'s carousel region has no accessible name: its heading has no `id`, and the
-  row no longer passes `aria-labelledby` (it pointed at a missing `movies-top-genres-heading`).
 - `/terms`, `/privacy` and `/cookies` (linked from the footer) return 404.
 - The plan cards and the free-trial banner link to `/subscriptions?plan=…&trial=true`, and
   the page ignores both parameters.
-- `MainNav` and `MobileNav` call `usePathname()` outside `<Suspense>`, which forces the
-  `generateStaticParams` + `instant = false` workaround on dynamic routes (`nextjs.md`).
-  Wrapping both navs in `<Suspense>` with a fallback that has no active item would fix it, but
-  it changes the header on every page. Undecided.
-- `HeroSlide` and `MovieDetailHero` still pass next/image's `priority`, deprecated in Next 16.
-  The home `Hero` already uses `loading='eager'`.
-- `FaqAccordion` renders each answer twice: inside `AccordionTrigger`, shown from `lg` so it
-  lines up under the question, and below the trigger for phones. Radix gives both copies the
-  item's content `id`, so an open item (the first is open on load) duplicates it. The copy in
-  the trigger also puts `div`s inside the `<button>`, which is invalid HTML, and from `lg` the
-  answer becomes part of the button's accessible name. Nothing logs these, but an HTML
-  validator reports both. Before the refactor it kept one `AccordionContent` below the
-  trigger, indented with padding.
-- `COUNTRY_CODES`, the schema's enum, still lists `IN`, though `countries` no longer offers
-  India, so `sendSupportMessage` accepts a country the picker can't show.
+- `MovieGrid` and `MovieGridSkeleton` have 3 columns from `sm`, but `TopTenMovies` still steps
+  at `md` and `MovieCard`'s `sizes` still switches to `30vw` at 768px (`components.md`).
+- "The Avengers" in `featuredMovies` has the placeholder id `5` until its TMDB id is known, so
+  its Play Now doesn't reach the film.
+- `src/api/schema.d.ts` and `../api/openapi.json` still list `/movies/{id}/genre/top-10`,
+  though the API's controller and `getGenreTopTenMovies` use `top-ten`. Regenerate them:
+  `npm run openapi` in `../api`, then `npm run api:types`.

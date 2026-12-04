@@ -20,8 +20,9 @@ mobile-first onto Tailwind's default breakpoints:
 | `≥ 1536`    | Desktop                                                     | `2xl:` |
 
 Use `md:` only for tablet tweaks, and `xl:` and `sm:` (640) only where a component needs an
-extra step: cards per carousel page, `PlanCard`'s padding, the Support poster box and the
-Movies hero's description.
+extra step: cards per carousel page, `PlanCard`'s padding, the Support poster box, the
+Movies hero's description, `Sorting`'s toggles (a 2×2 grid below `sm`) and `MovieGrid`'s 3
+columns from `sm`.
 `Container` caps content at 1596px with an 80px gutter from `lg`, which gives the desktop
 artboard's 162px gutter at 1920 by itself. Don't add a wider gutter at `2xl`: cards would be
 smaller at 1536 than at 1440.
@@ -111,4 +112,6 @@ smaller at 1536 than at 1440.
   lifts Free Trial into the slot beside Price that the full-width Content and Devices rows
   leave empty. The phone card then matches the mobile artboard (Price | Free Trial, Content,
   Devices, …) while screen readers keep the table's order. Don't reorder `planFeatures` for
-  the card.
+  the card. Its `grid-cols-[1fr_auto]` sizes the right column to its widest cell and puts it
+  flush right; the `col-span-2` rows don't widen it, since items spanning a flexible track are
+  left out of intrinsic sizing.

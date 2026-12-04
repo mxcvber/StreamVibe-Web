@@ -34,7 +34,7 @@ Client components receive rendered output or plain data, never API access.
 | `/movies` | `MoviesHero`, then `MainCatalog` in a `CatalogBox`: `GenresRow` (local), `TopGenresRow`, `TrendingRow`, `NewReleasesRow`, `MustWatchRow` | `getTopInGenres` → `/carousel/top-in-genres`, `getTrendingNowMovies` → `/carousel/trending-now`, `getNewReleases` → `/carousel/new-releases`, `getMustWatchMovies` → `/carousel/must-watch` | `top-in-genres`, `trending-now`, `new-releases`, `must-watch` |
 | `/movies/all` | `CatalogBox` > `MovieBrowser` (reads `searchParams`): `CatalogToolbar` (`Sorting`, `Rating`) over `AllMovies` → `MovieGrid` | `getMovies` → `/movies?sort&rating&cursor`, paged by `loadMoreMovies` | `movies` |
 | `/movies/genres/[slug]` | `CatalogBox` > `GenreMovies` → `MovieGrid` | `getGenreMovies` → `/movies/:id/genre?cursor`, paged by `loadMoreGenreMovies` | `genre-movies` |
-| `/movies/genres/[slug]/top-ten` | `CatalogBox` > `TopTenMovies` | `getGenreTopTenMovies` → `/movies/:id/genre/top-10` | `genre-top-ten` |
+| `/movies/genres/[slug]/top-ten` | `CatalogBox` > `TopTenMovies` | `getGenreTopTenMovies` → `/movies/:id/genre/top-ten` | `genre-top-ten` |
 | `/movies/[id]` | `MovieDetailHero` (awaits `params` inside Suspense); `generateMetadata` sets the title, falling back to the layout's "Movies" when the request fails | `getMovie` → `/movies/:id` (404 → `null` → `notFound()`) | `movie-detail` |
 | `/support` | `ContactSection` (`ContactForm` → `sendSupportMessage`), `FaqSection`, `FreeTrialBanner` | none yet | — |
 | `/subscriptions` | `PlansSection`, `PlanComparisonSection` (`#features`, the footer's "Features" link; `PlanComparisonTable` from `lg`, `PlanComparisonTabs` below), `FreeTrialBanner` | local only | — |
@@ -149,10 +149,11 @@ Being reorganised. Settled so far:
   response type aliases (`types.ts`) and the generated `schema.d.ts`. The carousel `to*`
   mappers stay in `src/lib/`; the browse grids' are in their feature folder.
 - `src/components/shared/` holds `Container`, `CardWrapper` and `SectionHeading` at its root,
-  the header (`SiteHeader`, `MainNav`, `MobileNav`) in `header/`, the footer (`SiteFooter`,
-  `FooterLinkColumn`, `CopyrightYear`) in `footer/`, `RowCarousel` and `CarouselProgress` in
-  `row-carousel/`, `GenreCarousel` and `GenreCard` in `genre-carousel/`, and the shadcn
-  primitives in `ui/`, where `components.json` points the CLI. They came from
+  the header (`SiteHeader`, `MainNav`, and `MobileMenu`, the phone menu's drawer, with its
+  `MobileNav` links) in `header/`, the footer (`SiteFooter`, `FooterLinkColumn`,
+  `CopyrightYear`) in `footer/`, `RowCarousel` and `CarouselProgress` in `row-carousel/`,
+  `GenreCarousel` and `GenreCard` in `genre-carousel/`, and the shadcn primitives in `ui/`,
+  where `components.json` points the CLI. They came from
   `src/components/layout/`, `src/components/ui/`, `src/components/carousel/` and
   `src/components/genres/`. `CardWrapper` is the link and card the old `GenreCard` drew itself.
 - Components that belong to one page are grouped by page in `src/components/pages/`: `home/`,
@@ -266,6 +267,6 @@ Being reorganised. Settled so far:
   `browse-variants.ts` and `movie-variants.ts` are deleted. Their values are literal classes,
   `movieSortLabels` moved into `Sorting`, and `movieSortHints`' one hint is inline in
   `CatalogToolbar`. The top-10 route is now `/movies/genres/[slug]/top-ten` and its cache tag
-  `genre-top-ten`; the API endpoint is still `/movies/:id/genre/top-10`.
+  `genre-top-ten`, and the API endpoint is now `/movies/:id/genre/top-ten` (it was `top-10`).
 
 Until this section is complete, the old paths above map old locations to new ones.
