@@ -8,7 +8,7 @@ export function TrendingRowSkeleton() {
       title="Trending Now"
       placeholders={5}
       trackClassName="lg:-ml-5"
-      slideClassName="basis-[197.6px] md:basis-60 lg:basis-1/5 lg:pl-5"
+      slideClassName="basis-[197.6px] md:basis-60 lg:basis-1/4 lg:pl-5 xl:basis-1/5"
       card={
         <Card className="gap-3 rounded-md p-2.75 lg:gap-4 lg:p-3.75 2xl:gap-5 2xl:rounded-lg 2xl:p-4.75">
           <Skeleton className="aspect-[157.6/195] rounded-md lg:aspect-192/232 2xl:aspect-[243.6/281] 2xl:rounded-lg" />

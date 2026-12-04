@@ -8,7 +8,7 @@ export function TopGenresRowSkeleton() {
       title="Popular Top 10 In Genres"
       placeholders={4}
       trackClassName="-ml-5 2xl:-ml-7.5"
-      slideClassName="basis-63 pl-5 md:basis-80 lg:basis-1/4 2xl:pl-7.5"
+      slideClassName="basis-63 pl-5 md:basis-80 lg:basis-1/3 xl:basis-1/4 2xl:pl-7.5"
       card={
         <Card className="p-4.75 lg:p-7.25">
           <Skeleton className="aspect-191.75/177 rounded-lg lg:aspect-225/206 2xl:aspect-292/252" />

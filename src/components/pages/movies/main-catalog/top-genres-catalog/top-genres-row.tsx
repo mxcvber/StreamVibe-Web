@@ -34,9 +34,10 @@ export async function TopGenresRow() {
 
   return (
     <TopGenresCarousel
+      aria-labelledby="top-genres"
       className="gap-5 lg:gap-10 2xl:gap-12.5"
       genres={genres}
-      heading={<CatalogRowHeading>{TITLE}</CatalogRowHeading>}
+      heading={<CatalogRowHeading id="top-genres">{TITLE}</CatalogRowHeading>}
     />
   )
 }
