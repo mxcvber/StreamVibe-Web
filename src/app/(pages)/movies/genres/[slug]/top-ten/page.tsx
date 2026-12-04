@@ -25,7 +25,7 @@ export default async function GenreTopTenPage({ params }: PageProps<"/movies/gen
     <Fragment>
       <h1 className="sr-only">Top 10 {genre.name} movies</h1>
 
-      <section className="mt-20 lg:mt-25 2xl:mt-45">
+      <section className="pt-35.5 lg:pt-49.5 2xl:pt-55">
         <h2 className="sr-only">The 10 most popular {genre.name} movies</h2>
 
         <Container>

@@ -14,7 +14,7 @@ export default function AllMoviesPage({ searchParams }: PageProps<"/movies/all">
     <Fragment>
       <h1 className="sr-only">All movies</h1>
 
-      <section className="mt-20 lg:mt-25 2xl:mt-45">
+      <section className="pt-35.5 lg:pt-49.5 2xl:pt-55">
         <h2 className="sr-only">Browse all movies</h2>
 
         <Container>

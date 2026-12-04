@@ -1,14 +1,15 @@
-import type { CatalogMovie } from "@/features/browse-movies/types"
 import { MovieCardPoster } from "@/components/pages/movies/main-catalog/movie-card-poster"
-import { StarRating } from "@/components/shared/star-rating"
 import CardWrapper from "@/components/shared/card-wrapper"
+import { StarRating } from "@/components/shared/star-rating"
+import type { CatalogMovie } from "@/features/browse-movies/types"
 
 interface MovieCardProps {
   movie: CatalogMovie
   rank?: number
+  eager?: boolean
 }
 
-export function MovieCard({ movie, rank }: MovieCardProps) {
+export function MovieCard({ movie, rank, eager }: MovieCardProps) {
   return (
     <CardWrapper
       href={`/movies/${movie.id}`}
@@ -17,6 +18,7 @@ export function MovieCard({ movie, rank }: MovieCardProps) {
       <MovieCardPoster
         src={movie.posterUrl}
         alt=""
+        eager={eager}
         sizes="(min-width: 1536px) 236px, (min-width: 1024px) 20vw, (min-width: 768px) 30vw, 45vw"
         className="aspect-2/3 rounded-md 2xl:rounded-lg"
       >

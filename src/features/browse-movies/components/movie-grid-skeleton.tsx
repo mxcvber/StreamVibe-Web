@@ -7,7 +7,7 @@ export function MovieGridSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5 2xl:grid-cols-5 2xl:gap-7.5"
+      className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5 2xl:grid-cols-5 2xl:gap-7.5"
     >
       {Array.from({ length: PLACEHOLDERS }, (_, index) => (
         <Card key={index} className="gap-3 rounded-md p-2.75 lg:gap-4 lg:p-3.75 2xl:gap-5 2xl:rounded-lg 2xl:p-4.75">

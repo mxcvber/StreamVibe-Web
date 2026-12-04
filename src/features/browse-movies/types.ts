@@ -1,6 +1,9 @@
-export const MOVIE_SORTS = ["popular", "top-rated", "newest"] as const
+export const MOVIE_SORTS = ["popular", "top-rated", "newest", "upcoming"] as const
 
 export const DEFAULT_MOVIE_SORT: MovieSort = "popular"
+
+/** The widest grid row, these cards load eagerly, as the LCP is among them. */
+export const EAGER_CARD_COUNT = 5
 
 export const MOVIE_RATINGS = [1, 2, 3, 4, 5] as const
 

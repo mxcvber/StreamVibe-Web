@@ -4,7 +4,8 @@ import { MOVIE_SORTS, type MovieSort, type ToolbarProps } from "@/features/brows
 const movieSortLabels = {
   popular: "Popular",
   "top-rated": "Top rated",
-  newest: "Upcoming",
+  newest: "Newest",
+  upcoming: "Upcoming",
 } satisfies Record<MovieSort, string>
 
 const SORT_LABEL_ID = "movies-sort-label"
@@ -29,6 +30,7 @@ const Sorting = ({ apply, shown, disabled = false }: ToolbarProps) => {
         variant="outline"
         size="lg"
         aria-labelledby={SORT_LABEL_ID}
+        className="grid w-full grid-cols-2 sm:flex sm:w-fit"
       >
         {MOVIE_SORTS.map((sort) => (
           <ToggleGroupItem key={sort} value={sort} className="catalog-toolbar-item">

@@ -37,7 +37,7 @@ export function CatalogToolbar({ filters, disabled = false }: CatalogToolbarProp
         <Rating apply={apply} shown={shown} disabled={disabled} />
       </div>
 
-      {shown.sort === "newest" && (
+      {shown.sort === "upcoming" && (
         <BrowseMessage className="text-12 lg:text-14 2xl:text-14" children="Movies not released yet, soonest first." />
       )}
     </div>
