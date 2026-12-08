@@ -1,4 +1,3 @@
-import type { Genre } from "@/data/genres"
 import type {
   CarouselMustWatch,
   CarouselNewReleases,
@@ -6,9 +5,10 @@ import type {
   CarouselTrendingNow,
   MovieDetail,
 } from "@/api/types"
-import type { MovieHero, MustWatch, NewRelease, TrendingMovie } from "@/types/convert-movie"
+import type { Genre } from "@/data/genres"
 import { slugify } from "@/lib/slugify"
 import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image"
+import type { MovieHero, MustWatch, NewRelease, TrendingMovie } from "@/types/convert-movie"
 import { formatCount, formatReleaseDate, formatRuntime } from "./format"
 
 const trendingViews: readonly number[] = [
@@ -63,10 +63,10 @@ export function toMustWatch(items: CarouselMustWatch[]): MustWatch[] {
 //////////////////////////////////////// Detail Movie ////////////////////////////////////////
 
 /** Maps the API's movie to the poster frame's shape. */
-export function toMovieHero({ title, overview, backdropPath, posterPath }: MovieDetail): MovieHero {
+export function toMovieHero({ title, tagline, backdropPath, posterPath }: MovieDetail): MovieHero {
   return {
     title,
-    overview,
+    tagline,
     imageUrl: backdropPath ? tmdbBackdropUrl(backdropPath) : tmdbPosterUrl(posterPath, "original"),
   }
 }

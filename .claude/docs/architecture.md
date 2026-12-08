@@ -35,7 +35,7 @@ Client components receive rendered output or plain data, never API access.
 | `/movies/all` | `CatalogBox` > `MovieBrowser` (reads `searchParams`): `CatalogToolbar` (`Sorting`, `Rating`) over `AllMovies` → `MovieGrid` | `getMovies` → `/movies?sort&rating&cursor`, paged by `loadMoreMovies` | `movies` |
 | `/movies/genres/[slug]` | `CatalogBox` > `GenreMovies` → `MovieGrid` | `getGenreMovies` → `/movies/:id/genre?cursor`, paged by `loadMoreGenreMovies` | `genre-movies` |
 | `/movies/genres/[slug]/top-ten` | `CatalogBox` > `TopTenMovies` | `getGenreTopTenMovies` → `/movies/:id/genre/top-ten` | `genre-top-ten` |
-| `/movies/[id]` | `MovieDetailHero` (awaits `params` inside Suspense); `generateMetadata` sets the title, falling back to the layout's "Movies" when the request fails | `getMovie` → `/movies/:id` (404 → `null` → `notFound()`) | `movie-detail` |
+| `/movies/[id]` | `MovieDetailContent` (awaits `params` inside Suspense, calls `getMovie` once and passes the mapped data to `MovieDetailHero`); `generateMetadata` sets the title, falling back to the layout's "Movies" when the request fails | `getMovie` → `/movies/:id` (404 → `null` → `notFound()`) | `movie-detail` |
 | `/support` | `ContactSection` (`ContactForm` → `sendSupportMessage`), `FaqSection`, `FreeTrialBanner` | none yet | — |
 | `/subscriptions` | `PlansSection`, `PlanComparisonSection` (`#features`, the footer's "Features" link; `PlanComparisonTable` from `lg`, `PlanComparisonTabs` below), `FreeTrialBanner` | local only | — |
 
@@ -80,7 +80,7 @@ Every card is a server component.
 - Lists: `MovieGrid` (paged) and `TopTenMovies` (fixed), laid out by the same literal grid
   classes as `MovieGridSkeleton`.
 - Frames and messages: `CatalogBox`, `CatalogRowHeading`, `CatalogRowMessage`, `BrowseMessage`,
-  `MovieHeroFrame`.
+  `MovieDetailHeroFrame`.
 - Skeletons: `CatalogRowSkeleton` (the shared row frame) and its wrappers
   `TopGenresRowSkeleton`, `TrendingRowSkeleton`, `NewReleasesRowSkeleton` and
   `MustWatchRowSkeleton`, then `MovieGridSkeleton`, `MovieBrowserFallback` and
@@ -157,8 +157,8 @@ src/
   `CatalogBox`, `PosterMosaic`, `SectionHeading`, …) and groups the rest in `header/`,
   `footer/`, `faq/`, `plans/`, `row-carousel/`, `genre-carousel/` and `ui/`, where
   `components.json` points the shadcn CLI.
-- `src/components/pages/movies/` has `hero/` (the Movies hero), `detail/hero/` (the movie page)
-  and `main-catalog/`: `MainCatalog` (in `movies-catalog.tsx`), `GenresRow` and the pieces the
+- `src/components/pages/movies/` has `hero/` (the Movies hero), `detail/` (the movie page:
+  `MovieDetailContent`, which loads the movie, and `hero/`) and `main-catalog/`: `MainCatalog` (in `movies-catalog.tsx`), `GenresRow` and the pieces the
   rows share, plus one folder per API row (`top-genres-catalog/`, `trending-catalog/`,
   `new-releases-catalog/`, `must-watch-catalog/`) with its row, carousel, card and skeleton.
   `pages/home/` keeps `DevicesSection` and `DeviceCard` in `devices/`.

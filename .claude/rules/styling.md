@@ -62,7 +62,7 @@ smaller at 1536 than at 1440.
   the slides scroll. `HeroSlide`'s bottom padding reserves its band: the row's offset, the
   `icon-lg` buttons and the inset above them, 16 + 48 + 40 = 104px (`lg:pb-26`) and
   20 + 56 + 50 = 126px on desktop (`2xl:pb-31.5`). Change them together.
-- `MovieHeroFrame`, the movie page's poster frame, copies the Movies hero's top offset
+- `MovieDetailHeroFrame`, the movie page's poster frame, copies the Movies hero's top offset
   (`pt-32 lg:pt-34.5 2xl:pt-42.5`, room for the floating `SiteHeader`) and its 1px Black/15
   border, opaque at the top and fading out (`mask-b-from-0%`). Its heights are the artboards'
   468 / 709 / 835px frames, and its inset is 24 / 40 / 50px with 16 / 16 / 20px at the bottom,

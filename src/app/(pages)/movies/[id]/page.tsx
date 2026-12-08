@@ -1,9 +1,9 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import { connection } from "next/server"
-import { Suspense } from "react"
-import { MovieDetailHero } from "@/components/pages/movies/detail/hero/movie-detail-hero"
-import { MovieDetailHeroSkeleton } from "@/components/pages/movies/detail/hero/movie-detail-hero-skeleton"
 import { getMovie } from "@/api/movies"
+import { MovieDetailHeroSkeleton } from "@/components/pages/movies/detail/hero/movie-detail-hero-skeleton"
+import { MovieDetailContent } from "@/components/pages/movies/detail/movie-detail-content"
 import { parseMovieId } from "@/lib/movie-route"
 
 export async function generateMetadata({ params }: PageProps<"/movies/[id]">): Promise<Metadata> {
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/movies/[id]">): P
 export default function MoviePage({ params }: PageProps<"/movies/[id]">) {
   return (
     <Suspense fallback={<MovieDetailHeroSkeleton />}>
-      <MovieDetailHero params={params} />
+      <MovieDetailContent params={params} />
     </Suspense>
   )
 }

@@ -58,7 +58,7 @@ export async function getTopInGenres(): Promise<CarouselTopInGenres[]> {
   compaction (`design.md`).
 - `toMovieHero` takes the backdrop, or the poster for the few movies TMDB has no backdrop for,
   both at `original`: the frame is up to 1596px wide, wider than any smaller size of either.
-  A `null` `overview` hides the overview.
+  A `null` `tagline` hides the tagline.
 - Posters are TMDB paths. Build URLs with `tmdbPosterUrl` or `tmdbBackdropUrl`, at the smallest
   size that covers the tile at 2× DPR.
 

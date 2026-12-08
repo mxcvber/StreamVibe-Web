@@ -63,10 +63,10 @@ paths:
   apart on `2xl`). Its ten placeholders are two desktop rows and exactly a top-ten list; the
   rank badge sits over the poster, so it needs none. `MovieBrowser` and `MovieBrowserFallback`
   share `flex flex-col gap-6 lg:gap-10 2xl:gap-12.5`. Change them together.
-- `MovieHeroFrame` is shared by `MovieDetailHero`, its error message and
-  `MovieDetailHeroSkeleton`, so the frame never shifts. The skeleton copies the hero's copy
-  block (gaps and `max-w-*`), the title's line (36px, 45px on `lg`, 57px on `2xl`), the
-  overview's two lines from `lg` (48px, 54px on `2xl`) and `MovieActions`' row: Play Now
+- `MovieDetailHeroFrame` is shared by `MovieDetailHero`, `MovieDetailContent`'s error message
+  and `MovieDetailHeroSkeleton`, so the frame never shifts. The skeleton copies the hero's
+  copy block (gaps and `max-w-*`), the title's line (36px, 45px on `lg`, 57px on `2xl`), the
+  tagline's line from `lg` (24px, 27px on `2xl`) and `MovieActions`' row: Play Now
   (52px, 56px on `2xl`) and the `icon-lg` square (48px, 56px on `2xl`). Change them together.
 
 ## Accessibility

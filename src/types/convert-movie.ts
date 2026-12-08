@@ -31,6 +31,6 @@ export type MustWatch = {
 /** What the movie page's poster frame renders. */
 export type MovieHero = {
   title: string
-  overview: string | null
+  tagline: string | null
   imageUrl: string
 }
