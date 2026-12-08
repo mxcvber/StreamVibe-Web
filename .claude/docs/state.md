@@ -38,3 +38,6 @@ movie endpoints so far.
 - `/terms`, `/privacy` and `/cookies` (linked from the footer) return 404.
 - The plan cards and the free-trial banner link to `/subscriptions?plan=…&trial=true`, and
   the page ignores both parameters.
+- `npm run lint` reports 5 `react-hooks/refs` errors in `phone-select.tsx`, which reads
+  `country.value` and `country.ref` during render. The author keeps that style (2026-12-05);
+  destructuring the field in the signature would clear them.
