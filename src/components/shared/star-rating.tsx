@@ -1,10 +1,16 @@
 import { StarIcon } from "@/components/icons/star"
+import { cn } from "@/lib/utils"
 
 const STARS = 5
 
-export function StarRating({ value }: { value: number }) {
+interface StarRatingProps {
+  value: number
+  className?: string
+}
+
+export function StarRating({ value, className }: StarRatingProps) {
   return (
-    <span aria-hidden="true" className="flex gap-px 2xl:gap-0.5 [&_svg]:size-3.5 2xl:[&_svg]:size-4.5">
+    <span aria-hidden="true" className={cn("flex gap-px 2xl:gap-0.5 [&_svg]:size-3.5 2xl:[&_svg]:size-4.5", className)}>
       {Array.from({ length: STARS }, (_, index) => {
         const fill = value - index
 

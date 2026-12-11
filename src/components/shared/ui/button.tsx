@@ -21,6 +21,7 @@ const buttonVariants = cva(
         'icon-sm': 'p-2.75 [&_svg]:size-5 2xl:p-3.75 2xl:[&_svg]:size-6',
         lg: 'gap-1 px-4.75 py-3.25 [&_svg]:size-6 2xl:px-5.75 2xl:[&_svg]:size-7',
         'icon-lg': 'p-2.75 [&_svg]:size-6 2xl:p-3.25 2xl:[&_svg]:size-7',
+        'icon-round': 'rounded-full p-2.75 [&_svg]:size-5 2xl:p-3.25 2xl:[&_svg]:size-6',
       },
     },
     defaultVariants: {
