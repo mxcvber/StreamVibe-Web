@@ -76,7 +76,7 @@ paths:
   the value line (24px, 30px on `2xl`), `InfoChips`' height (33px, 43px on `2xl`), the ratings
   grid and `RatingCard`'s height (68px, 77px on `lg`, 96px on `2xl`).
   `MovieCastCrewSkeleton` copies `PeopleCarousel`'s gaps and header (the `icon-round` buttons,
-  44px and 52px on `2xl`), `MovieCastCrew`'s slide classes, `PersonCard`'s photo ratios and
+  44px and 52px on `2xl`), `PeopleRow`'s slide classes, `PersonCard`'s photo ratios and
   radius, and the caption's line (18px, 21px from `lg`). Change them together.
 
 ## Accessibility

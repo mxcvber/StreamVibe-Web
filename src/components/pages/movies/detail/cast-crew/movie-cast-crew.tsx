@@ -1,5 +1,5 @@
 import { TooltipProvider } from "@/components/shared/ui/tooltip"
-import type { MovieDetailView, MoviePerson } from "@/types/convert-movie"
+import type { MovieDetailView } from "@/types/convert-movie"
 import PeopleRow from "./people-row"
 
 interface MovieCastCrewProps {

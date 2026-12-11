@@ -3,7 +3,7 @@
 import type { ComponentProps, ReactNode } from "react"
 import { Carousel, CarouselContent, CarouselNext, CarouselPrevious } from "@/components/shared/ui/carousel"
 
-interface PeopleCarouselProps extends Omit<ComponentProps<"div">, "children"> {
+interface PeopleCarouselProps {
   id: string
   title: string
   opts: ComponentProps<typeof Carousel>["opts"]

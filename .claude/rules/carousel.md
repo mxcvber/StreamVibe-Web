@@ -17,7 +17,7 @@ paths:
 - `PeopleCarousel` is the movie page's Cast and Crew shell. Its root is the box
   (`.movie-detail-box`), with the heading and Figma's round prev/next (`outline`, `icon-round`)
   at every width, and no dots or progress bar. `slidesToScroll: 'auto'` pages by the slides
-  that fit. `MovieCastCrew` passes the opts and the slides: a quarter of the track, a sixth
+  that fit. `PeopleRow` passes the opts and the slides: a quarter of the track, a sixth
   from `sm` and an eighth from `lg`, with a 10px gutter (20px on `2xl`).
 - `Carousel` is a `role='region'`, which needs a name: the rows, the people carousels and
   `CategoriesSection` pass `aria-labelledby` their heading's `id`, and `HeroCarousel` an
@@ -28,7 +28,7 @@ paths:
   wider from `md`. From `lg` the basis is a fraction of the row.
 - Each row's slide widths and Embla options live in its carousel: `GenreCarousel`,
   `TopGenresCarousel`, `TrendingCarousel`, `NewReleasesCarousel` and `MustWatchCarousel`, and
-  `MovieCastCrew` for the people carousels.
+  `PeopleRow` for the people carousels.
 - Embla's `breakpoints` re-initialise the carousel when a query flips, and matching entries
   merge in order, so the last one wins.
 - Pass `active: false` when there is a single slide, or it rubber-bands on drag.
