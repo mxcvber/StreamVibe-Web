@@ -21,9 +21,10 @@ mobile-first onto Tailwind's default breakpoints:
 
 Use `md:` only for tablet tweaks, and `xl:` and `sm:` (640) only where a component needs an
 extra step: cards per carousel page, `PlanCard`'s padding, the Support poster box, the
-Movies hero's description, `Sorting`'s toggles (a 2×2 grid below `sm`) and the browse grids' 3
-columns from `sm`. Two steps are arbitrary: `PlanCard`'s padding from 375px (`min-[375px]:`)
-and `PlansSection`'s three columns from 1300px (`min-[1300px]:`).
+Movies hero's description, `Sorting`'s toggles (a 2×2 grid below `sm`), the browse grids' 3
+columns from `sm` and the movie page's two columns from `xl` (`MovieDetailBody`). Two steps
+are arbitrary: `PlanCard`'s padding from 375px (`min-[375px]:`) and `PlansSection`'s three
+columns from 1300px (`min-[1300px]:`).
 `Container` caps content at 1596px with an 80px gutter from `lg`, which gives the desktop
 artboard's 162px gutter at 1920 by itself. Don't add a wider gutter at `2xl`: cards would be
 smaller at 1536 than at 1440.
@@ -62,11 +63,17 @@ smaller at 1536 than at 1440.
   the slides scroll. `HeroSlide`'s bottom padding reserves its band: the row's offset, the
   `icon-lg` buttons and the inset above them, 16 + 48 + 40 = 104px (`lg:pb-26`) and
   20 + 56 + 50 = 126px on desktop (`2xl:pb-31.5`). Change them together.
-- `MovieDetailHeroFrame`, the movie page's poster frame, copies the Movies hero's top offset
+- `MovieDetailFrame`, the movie page's poster frame, copies the Movies hero's top offset
   (`pt-32 lg:pt-34.5 2xl:pt-42.5`, room for the floating `SiteHeader`) and its 1px Black/15
   border, opaque at the top and fading out (`mask-b-from-0%`). Its heights are the artboards'
   468 / 709 / 835px frames, and its inset is 24 / 40 / 50px with 16 / 16 / 20px at the bottom,
   where the Movies hero reserves its controls' band instead.
+- `MovieDetailBody` is one grid in the phone order (description, info, cast and crew), so the
+  tab order matches the stacked layout. From `xl`, info takes the right column across both rows
+  of `grid-rows-[auto_1fr]`. An item spanning a flexible row adds its height only to that row,
+  so a sidebar taller than the left column grows the `1fr` row and never stretches the
+  description's. A new left-column section adds an `auto` row before the `1fr` one and
+  lengthens the span.
 - `leading-none` plus padding reproduces Figma's cap-height-trimmed badges in every browser.
 - Invisible `before:`/`after:` insets enlarge small tap targets without moving the layout.
 - Chips compact on narrow cards via `@container` on the card and `@max-[Npx]:` on the chip.
@@ -100,10 +107,11 @@ smaller at 1536 than at 1440.
   `.row-carousel-header` and `.row-carousel-controls` (`RowCarousel`'s heading row and
   prev · dots · next box, shared with `CatalogRowSkeleton`), and `.catalog-toolbar-label` and
   `.catalog-toolbar-item` (the "All Movies" toolbar's labels and toggle items, in `Sorting` and
-  `Rating`). Tailwind orders that layer before `@layer utilities`, so a utility beside a class
-  overrides what the class sets, as the pill link's `hover:bg-red-50` does. Put new classes
-  there too: unlayered CSS beats every utility whatever its specificity or order (Sonner's
-  does, `ui-primitives.md`).
+  `Rating`), and `.movie-detail-box` and `.movie-detail-label` (the movie page's section boxes
+  and their grey labels, shared with the skeletons). Tailwind orders that layer before
+  `@layer utilities`, so a utility beside a class overrides what the class sets, as the pill
+  link's `hover:bg-red-50` does. Put new classes there too: unlayered CSS beats every utility
+  whatever its specificity or order (Sonner's does, `ui-primitives.md`).
 - The same layer order means such a class can't override a primitive's own utilities. `cn`
   can't see the utilities inside a custom class, so it keeps both, and the utility wins. So
   `.catalog-toolbar-item` marks every declaration that overrides `ToggleGroupItem`'s

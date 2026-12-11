@@ -24,7 +24,7 @@ URL they become `node-id=34-919`.
 | --- | --- | --- | --- | --- |
 | Home Page | `34:919` | `288:4471` | `288:4912` | `/` |
 | Movies & Shows Page | `97:2` | `305:2` | `305:1606` | `/movies` (the movie parts) |
-| Movies Page Open | `106:1301` | `312:2552` | `312:3580` | `/movies/[id]` (hero only so far) |
+| Movies Page Open | `106:1301` | `312:2552` | `312:3580` | `/movies/[id]` (reviews not built yet) |
 | Shows Page Open | `226:2795` | `312:4166` | `312:4573` | out of scope |
 | Support Page | `107:323` | `312:5165` | `315:5680` | `/support` |
 | Subscription Page | `109:844` | `315:6146` | `315:6595` | `/subscriptions` |
@@ -71,6 +71,11 @@ asking.
 - The home hero's poster mosaic is 2×4 below `lg` and 3×6 below `2xl` (decided 2026-10-31),
   not the artboards' 4×9, so smaller screens download only the posters they show. Below `lg`
   its box is at least 672px wide, so phones crop the outer columns.
+- The movie page puts its info sidebar beside the content only from `xl` (1280), not `lg`. At
+  1024 a 416px sidebar would leave eight 35px cast photos. Below 1280 the sections stack in the
+  mobile artboard's order (description, info, cast and crew) at the laptop sizes.
+- The movie page's ratings grid stays 336px wide (the laptop sidebar's content) below `2xl`, so
+  the rating cards keep their designed size where the info box spans the page.
 - `FreeTrialBanner` is 500px tall at every width, with 80px of vertical padding, and its poster
   mosaic is one centred box, 1596px wide (`min-w-desktop`) and as tall as the banner. The
   artboards pad the banner 50, 80 and 100px vertically (mobile, laptop, desktop) instead, and
@@ -90,8 +95,13 @@ asking.
 - The footer's Movies column ends with "Must - Watch" (`/movies#must-watch`), the page's
   must-watch row, where Figma has "Popular".
 - Movie page fields the database doesn't hold map onto real columns: IMDb rating → TMDB
-  rating, spoken languages → country of origin, and "From India" is dropped. Check each new
-  field against `../api/prisma/schema.prisma`, and ask before extending the schema.
+  rating, spoken languages → country of origin ("Available Languages" reads "Country of
+  Origin", with country names), and "From India" is dropped. Check each new field against
+  `../api/prisma/schema.prisma`, and ask before extending the schema.
+- The movie page's info box shows the full release date ("30 April 2008"), not the year. It
+  adds Runtime, Budget, Revenue (compact USD, "$140M") and Homepage (the hostname), with
+  heroicons-outline icons from the Icons page. Figma's Director and Music blocks are dropped:
+  the Crew carousel shows those people.
 - The plan comparison copy has the design's typos fixed ("Free Trail", "Two device",
   "a widest"). It says "movies" for "movies and shows", and keeps one Family Sharing text on
   phones.
@@ -101,6 +111,10 @@ asking.
 - The Movies hero autoplays every 7s. It pauses on hover, keyboard focus, drag and hidden tabs,
   and is off for reduced motion.
 - The top-10 rank badge on catalog cards copies `TopGenresCard`'s "Top 10 In" badge.
+- The movie page's Crew carousel copies the Cast box. Under each photo both show a caption, the
+  character or the jobs, and the person's name shows in a tooltip (shadcn's, unstyled by
+  Figma) on mouse hover or keyboard focus, never on touch. A photo links to `/people/<id>`, and
+  a person without one gets a grey user icon.
 - Error, empty, loading and success states stay quiet: grey inline messages, red borders with
   a short message on fields, skeletons sized like the content. The exception is the contact
   form's send outcome: a Sonner toast at the top centre, in Sonner's dark rich colours. A

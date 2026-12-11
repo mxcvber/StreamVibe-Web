@@ -6,7 +6,8 @@
 ## Built
 
 `/`, `/movies`, `/movies/all`, `/movies/genres/[slug]`, `/movies/genres/[slug]/top-ten`,
-`/movies/[id]` (hero only), `/support` and `/subscriptions`.
+`/movies/[id]` (hero, description, info sidebar, cast and crew), `/support` and
+`/subscriptions`.
 
 ## Placeholders waiting on the backend
 
@@ -19,6 +20,8 @@
   support endpoint yet.
 - Inert buttons: Play Now and the bookmark on the movie page; the watchlist button on the
   Movies hero; search and notifications in the header.
+- The movie page's StreamVibe rating card reads "No ratings yet": `streamVibeRating` stays
+  null until reviews exist, and the card fills in by itself then.
 - Yearly plan prices (ten months' price) and FAQ answers 2–8.
 
 ## Not built yet
@@ -28,14 +31,17 @@ scope (`design.md`). The order is the author's call. The backend schema already 
 reviews, watchlist items, plans and subscriptions, but the API serves only the carousel and
 movie endpoints so far.
 
-- Movie page sections: description, cast, reviews and details. `getMovie` already returns
-  everything but reviews (cast, crew, genres, budget, revenue, ratings).
+- Movie page reviews, and the author's planned credits section. The API has no reviews
+  endpoint yet.
+- The person profile page, `/people/[id]`, which the cast and crew cards already link to. The
+  API has no person endpoint yet.
 - Auth (`proxy.ts`), subscriptions with Stripe (owned by the backend), search and
   notifications.
 
 ## Known issues
 
-- `/terms`, `/privacy` and `/cookies` (linked from the footer) return 404.
+- `/terms`, `/privacy` and `/cookies` (linked from the footer) return 404, and so does every
+  `/people/<id>` link on the movie page until the profile page exists.
 - The plan cards and the free-trial banner link to `/subscriptions?plan=…&trial=true`, and
   the page ignores both parameters.
 - `npm run lint` reports 5 `react-hooks/refs` errors in `phone-select.tsx`, which reads

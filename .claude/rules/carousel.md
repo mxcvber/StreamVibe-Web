@@ -14,14 +14,21 @@ paths:
   slides, and `CarouselProgress` under `lg`. Its `heading` should carry `flex-1`. Slides arrive
   as children, so the cards inside them stay server components. The heading → slides gap is the
   section spacing; the Movies page rows override it through `className`.
-- `Carousel` is a `role='region'`, which needs a name: the rows and `CategoriesSection` pass
-  `aria-labelledby` their heading's `id`, and `HeroCarousel` an `aria-label`.
+- `PeopleCarousel` is the movie page's Cast and Crew shell. Its root is the box
+  (`.movie-detail-box`), with the heading and Figma's round prev/next (`outline`, `icon-round`)
+  at every width, and no dots or progress bar. `slidesToScroll: 'auto'` pages by the slides
+  that fit. `MovieCastCrew` passes the opts and the slides: a quarter of the track, a sixth
+  from `sm` and an eighth from `lg`, with a 10px gutter (20px on `2xl`).
+- `Carousel` is a `role='region'`, which needs a name: the rows, the people carousels and
+  `CategoriesSection` pass `aria-labelledby` their heading's `id`, and `HeroCarousel` an
+  `aria-label`.
 - The slide gutter is `pl-*` on every `CarouselItem` with a matching negative `-ml-*` on the
   track. Below `lg` each slide has a fixed basis that includes the gutter: the mobile card plus
   gutter at base (`basis-49.5` is the 178px genre card, `basis-63` the 232px "Top 10 In" card),
   wider from `md`. From `lg` the basis is a fraction of the row.
 - Each row's slide widths and Embla options live in its carousel: `GenreCarousel`,
-  `TopGenresCarousel`, `TrendingCarousel`, `NewReleasesCarousel` and `MustWatchCarousel`.
+  `TopGenresCarousel`, `TrendingCarousel`, `NewReleasesCarousel` and `MustWatchCarousel`, and
+  `MovieCastCrew` for the people carousels.
 - Embla's `breakpoints` re-initialise the carousel when a query flips, and matching entries
   merge in order, so the last one wins.
 - Pass `active: false` when there is a single slide, or it rubber-bands on drag.

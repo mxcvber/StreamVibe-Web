@@ -56,11 +56,17 @@ export async function getTopInGenres(): Promise<CarouselTopInGenres[]> {
   no runtime, or a trending card past the 20 `trendingViews` entries, which has no views.
   `TrendingMovie.runtime` carries `long` and `short` forms for the chip's narrow-card
   compaction (`design.md`).
-- `toMovieHero` takes the backdrop, or the poster for the few movies TMDB has no backdrop for,
-  both at `original`: the frame is up to 1596px wide, wider than any smaller size of either.
-  A `null` `tagline` hides the tagline.
-- Posters are TMDB paths. Build URLs with `tmdbPosterUrl` or `tmdbBackdropUrl`, at the smallest
-  size that covers the tile at 2× DPR.
+- `toMovieDetail` maps the whole movie page into `MovieDetailView`'s chunks. Its `hero` takes
+  the backdrop, or the poster for the few movies TMDB has no backdrop for, both at `original`:
+  the frame is up to 1596px wide, wider than any smaller size of either. A `null` `tagline`
+  hides the tagline. In `info`, `null` or `[]` hides an item: the release date (long month),
+  runtime, origin countries (`formatCountry`), genres, budget and revenue (`formatMoney`,
+  compact USD) and the homepage, kept only for `http(s)` URLs and shown as its hostname.
+  Ratings are out of 5: TMDB's stars use the shared formula and its score is `voteAverage / 2`
+  to one decimal; StreamVibe's (already 1–5) round to half stars and stay `null` until reviews
+  exist. A cast member's `role` is the character, a crew member's the jobs joined with ", ".
+- Posters are TMDB paths. Build URLs with `tmdbPosterUrl`, `tmdbBackdropUrl` or
+  `tmdbProfileUrl` (people's photos), at the smallest size that covers the tile at 2× DPR.
 
 ## Components that read API data
 

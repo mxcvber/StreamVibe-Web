@@ -63,15 +63,28 @@ paths:
   apart on `2xl`). Its ten placeholders are two desktop rows and exactly a top-ten list; the
   rank badge sits over the poster, so it needs none. `MovieBrowser` and `MovieBrowserFallback`
   share `flex flex-col gap-6 lg:gap-10 2xl:gap-12.5`. Change them together.
-- `MovieDetailHeroFrame` is shared by `MovieDetailHero`, `MovieDetailContent`'s error message
+- `MovieDetailFrame` is shared by `MovieDetailHero`, `MovieDetailContent`'s error message
   and `MovieDetailHeroSkeleton`, so the frame never shifts. The skeleton copies the hero's
   copy block (gaps and `max-w-*`), the title's line (36px, 45px on `lg`, 57px on `2xl`), the
   tagline's line from `lg` (24px, 27px on `2xl`) and `MovieActions`' row: Play Now
   (52px, 56px on `2xl`) and the `icon-lg` square (48px, 56px on `2xl`). Change them together.
+- `MovieDetailSkeleton` fills `MovieDetailBody`, the grid the loaded page uses, with
+  `MovieDescriptionSkeleton`, `MovieInfoSkeleton` and `MovieCastCrewSkeleton`. Each box is
+  `.movie-detail-box` and keeps its real heading. `MovieDescriptionSkeleton` copies the box's
+  gaps and the overview's line (21px, 24px on `lg`, 27px on `2xl`): five lines, three from
+  `lg`. `MovieInfoSkeleton` reuses `InfoItem` for all eight items and copies the list's gaps,
+  the value line (24px, 30px on `2xl`), `InfoChips`' height (33px, 43px on `2xl`), the ratings
+  grid and `RatingCard`'s height (68px, 77px on `lg`, 96px on `2xl`).
+  `MovieCastCrewSkeleton` copies `PeopleCarousel`'s gaps and header (the `icon-round` buttons,
+  44px and 52px on `2xl`), `MovieCastCrew`'s slide classes, `PersonCard`'s photo ratios and
+  radius, and the caption's line (18px, 21px from `lg`). Change them together.
 
 ## Accessibility
 
 - Decorative images get `alt=''`, and so does a poster whose card title already names the link.
+- `PersonCard`'s photo takes the person's name as `alt`, since no visible text names the link
+  (the caption is the character or the jobs). Without a photo, an `sr-only` name does. The
+  tooltip only repeats the name.
 - Chips and ratings read out through `sr-only` text ("Runtime: 1h 30min", "Rated 4.5 out of
   5"). `StarRating` is `aria-hidden`; the chip reads the value instead.
 - A live region that changes in place is always rendered (`aria-live`, as `MovieGrid`'s retry
@@ -115,6 +128,11 @@ paths:
   desktop, `20vw` from `lg` (276px just under 1536px), `30vw` from `sm` (three columns) and
   `45vw` below. `toCatalogMovies` asks TMDB for `w780`, since 276px at 2× is 552px and `w500`
   falls short.
+- `PersonCard`'s `sizes` is the photo's width at each step: a quarter of the box's track below
+  `sm`, a sixth below `lg` and an eighth from `lg`, in the full-width box below `xl` and in the
+  left column from it. That is 106px at 767, 141px at 1023, 121px at 1279, 99px at 1535 and
+  103px on a 1920 desktop. `toMovieDetail` asks TMDB for `h632` (421px wide), since `w185`
+  falls short at 2×.
 - `quality` must be one of `images.qualities` in `next.config.ts` (50, 75, 100); any other
   value is served at the closest one. `PosterMosaic` types its `quality` prop to that list.
   `FreeTrialBanner` uses 50 by the author's choice; at 75 its posters weigh about a third more.
@@ -128,5 +146,10 @@ paths:
 - `StarIcon`'s viewBox is the star's 14×14 Figma box, not the 14×13 export, so the star sits
   where the design puts it. Keep it on a re-export: `StarRating`'s half-star clip is measured
   against it (`styling.md`).
+- The movie page's info labels are heroicons-outline at stroke 1.5. `CalendarIcon`,
+  `StarOutlineIcon` and `SquaresIcon` come from the artboard; `ClockOutlineIcon`, `FlagIcon`,
+  `BanknotesIcon`, `TrendingUpIcon`, `GlobeIcon` and `UserIcon` (the missing-photo
+  placeholder) from the Icons page. `ClockIcon` and `StarIcon` are the solid ones the cards
+  use.
 - `BookmarkIcon` (heroicons-outline "bookmark") strokes at 2, not heroicons' 1.5, to match the
   other hero icon buttons, which Figma draws at 2. Keep it on a re-export.

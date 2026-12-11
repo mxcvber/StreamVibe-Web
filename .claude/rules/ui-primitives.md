@@ -23,8 +23,10 @@ edits: before accepting an overwrite, check `git diff` on the file for the edits
 
 The Figma sizes are in the primitives; feature components only lay them out.
 
-- `Button` sizes `default`, `sm`, `icon`, `icon-sm`, `lg` and `icon-lg` follow the Figma
-  buttons, with desktop under `2xl:`. Paddings are the Figma value minus the 1px border. `lg`
+- `Button` sizes `default`, `sm`, `icon`, `icon-sm`, `lg`, `icon-lg` and `icon-round` follow
+  the Figma buttons, with desktop under `2xl:`. `icon-round` is the round 44px button (52px on
+  `2xl`) of the movie page's people carousels, which pair it with `outline` (Black/08 with a
+  Black/15 border) and a Grey/60 icon. Paddings are the Figma value minus the 1px border. `lg`
   takes its height from its icon, so without one it renders 49px (55px on desktop).
 - `surface` (Black/06 with a Black/15 hairline) is for buttons over images: the Movies hero's
   watchlist button and arrows, and the movie page's bookmark. The row carousels' arrows are
@@ -45,6 +47,9 @@ The Figma sizes are in the primitives; feature components only lay them out.
   fixed height, scrolls long text and can't be resized.
 - `SelectTrigger` is boxed like `Input`, with the design's Grey/60 chevron.
 - `Carousel` is rewritten (`carousel.md`).
+- `Tooltip` keeps shadcn's inverted bubble (white on Black/08), with `text-14 font-medium` for
+  `text-xs`. There is no app-wide `TooltipProvider`: `MovieCastCrew` wraps its cards in one,
+  and a tooltip elsewhere needs its own, or Radix throws.
 - `Toaster` (`sonner.tsx`) passes `theme="dark"` instead of reading `next-themes`, which the
   site doesn't use since it is dark-only. Without that, it follows the OS theme. Sonner injects
   its CSS unlayered, so its rules beat utilities on the same element (`styling.md`). It sets the

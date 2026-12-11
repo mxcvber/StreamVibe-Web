@@ -35,7 +35,7 @@ Client components receive rendered output or plain data, never API access.
 | `/movies/all` | `CatalogBox` > `MovieBrowser` (reads `searchParams`): `CatalogToolbar` (`Sorting`, `Rating`) over `AllMovies` → `MovieGrid` | `getMovies` → `/movies?sort&rating&cursor`, paged by `loadMoreMovies` | `movies` |
 | `/movies/genres/[slug]` | `CatalogBox` > `GenreMovies` → `MovieGrid` | `getGenreMovies` → `/movies/:id/genre?cursor`, paged by `loadMoreGenreMovies` | `genre-movies` |
 | `/movies/genres/[slug]/top-ten` | `CatalogBox` > `TopTenMovies` | `getGenreTopTenMovies` → `/movies/:id/genre/top-ten` | `genre-top-ten` |
-| `/movies/[id]` | `MovieDetailContent` (awaits `params` inside Suspense, calls `getMovie` once and passes the mapped data to `MovieDetailHero`); `generateMetadata` sets the title, falling back to the layout's "Movies" when the request fails | `getMovie` → `/movies/:id` (404 → `null` → `notFound()`) | `movie-detail` |
+| `/movies/[id]` | `MovieDetailContent` (awaits `params` inside Suspense, calls `getMovie` once, maps it with `toMovieDetail` and hands each section its chunk): `MovieDetailHero`, then `MovieDetailBody` with `MovieDescription`, `MovieInfo` (the sidebar) and `MovieCastCrew`. `MovieDetailSkeleton` is the fallback. `generateMetadata` sets the title, falling back to the layout's "Movies" when the request fails | `getMovie` → `/movies/:id` (404 → `null` → `notFound()`) | `movie-detail` |
 | `/support` | `ContactSection` (`ContactForm` → `sendSupportMessage`), `FaqSection`, `FreeTrialBanner` | none yet | — |
 | `/subscriptions` | `PlansSection`, `PlanComparisonSection` (`#features`, the footer's "Features" link; `PlanComparisonTable` from `lg`, `PlanComparisonTabs` below), `FreeTrialBanner` | local only | — |
 
@@ -50,29 +50,32 @@ Client components receive rendered output or plain data, never API access.
 ## Client boundary
 
 `'use client'` sits only where it's needed:
-- carousels: `Carousel`, `RowCarousel`, `HeroCarousel`, `CarouselProgress`, and the autoplay and
-  reduced-motion hooks
+- carousels: `Carousel`, `RowCarousel`, `PeopleCarousel`, `HeroCarousel`, `CarouselProgress`,
+  and the autoplay and reduced-motion hooks
 - `MovieGrid`, `CatalogToolbar` (and `Sorting` and `Rating`, which only it imports), `MainNav`,
   `MobileNav`
 - `ContactForm`, `FormContent` and the form's fields
 - the Radix-based primitives, `Field` (its `FieldError` uses `useMemo`) and `Toaster`
 
-Every card is a server component.
+Every card is a server component. `PersonCard` renders the client `Tooltip` parts around its
+link.
 
 ## Building blocks
 
 - Layout: `Container`, `SiteHeader`, `SiteFooter`, `SectionHeading`.
 - Carousels: `RowCarousel` is the shell for `GenreCarousel`, `TopGenresCarousel`,
-  `TrendingCarousel`, `NewReleasesCarousel` and `MustWatchCarousel`. `HeroCarousel` is separate.
+  `TrendingCarousel`, `NewReleasesCarousel` and `MustWatchCarousel`. `HeroCarousel` is separate,
+  and so is `PeopleCarousel`, the movie page's Cast and Crew box.
 - Cards: `GenreCard`, `TopGenresCard` (the "Top 10 In" card), `TrendingMovieCard`,
   `NewReleaseMovieCard` and `MustWatchMovieCard` render only their contents. Their carousels
   wrap each in `CardWrapper` (the `Link` and `Card`, with the hover border and focus ring) and
   set its padding and `href`. `MovieCard`, the browse grids' card, wraps itself in
   `CardWrapper` (`/movies/<id>`), since no carousel does. `MovieCardPoster` is every movie
   card's poster, and `MovieChip` the Trending and Must-Watch cards' chips. `StarRating` draws
-  the stars in `RatingChip` (the Must-Watch rating pill) and `MovieCard`. `RatingChip` isn't a
-  `MovieChip`: that sizes every icon inside it to 20/24px, and the pill holds five 14/18px
-  stars.
+  the stars in `RatingChip` (the Must-Watch rating pill), `MovieCard` and the movie page's
+  `RatingCard`. `RatingChip` isn't a `MovieChip`: that sizes every icon inside it to 20/24px,
+  and the pill holds five 14/18px stars. `PersonCard` (a cast or crew member: photo, caption
+  and a name tooltip) is its own link to `/people/<id>`.
 - Backdrops: `PosterMosaic`. `Hero`, `FreeTrialBanner` and `ContactPosterBox` fill it with local
   art from `posterMosaic(rows, columns)`. `Hero` also passes `visible`, which shows only 2×4 of
   its 4×9 below `lg` and 3×6 below `2xl`. The genre cards pass their genre's four posters cast
@@ -80,11 +83,13 @@ Every card is a server component.
 - Lists: `MovieGrid` (paged) and `TopTenMovies` (fixed), laid out by the same literal grid
   classes as `MovieGridSkeleton`.
 - Frames and messages: `CatalogBox`, `CatalogRowHeading`, `CatalogRowMessage`, `BrowseMessage`,
-  `MovieDetailHeroFrame`.
+  `MovieDetailFrame` (the movie page's top frame: the hero, its skeleton and the page-wide load
+  error) and `MovieDetailBody` (the grid of sections below it).
 - Skeletons: `CatalogRowSkeleton` (the shared row frame) and its wrappers
   `TopGenresRowSkeleton`, `TrendingRowSkeleton`, `NewReleasesRowSkeleton` and
   `MustWatchRowSkeleton`, then `MovieGridSkeleton`, `MovieBrowserFallback` and
-  `MovieDetailHeroSkeleton`.
+  `MovieDetailSkeleton` (`MovieDetailHeroSkeleton`, `MovieDescriptionSkeleton`,
+  `MovieInfoSkeleton` and `MovieCastCrewSkeleton`).
 
 ## Local data
 
@@ -111,6 +116,12 @@ Every card is a server component.
 - **`to*` mappers.** Plain functions turn an API DTO into a UI shape (`toTrendingMovies`,
   `toCatalogMovies`). Components never format API data, and data functions never shape it
   for the UI.
+- **A view in chunks.** `toMovieDetail` returns the movie page's `MovieDetailView` as one
+  chunk per section (`hero`, `description`, `info`, `cast`, `crew`). Each section takes only
+  its own, typed by index (`movieHero: MovieDetailView["hero"]`).
+- **One layout for content and skeleton.** `MovieDetailBody` takes the sections as slots, and
+  both `MovieDetailContent` and `MovieDetailSkeleton` fill it, as `MovieDetailFrame` serves the
+  hero and its skeleton, so nothing shifts when the data streams in.
 - **One folder per row.** `TopGenresRow`, `TrendingRow`, `NewReleasesRow` and `MustWatchRow`
   each load, map and render their own error and empty states. Each row's carousel, card and
   skeleton sit beside it in `main-catalog/<row>-catalog/`; there is no generic row.
@@ -157,10 +168,14 @@ src/
   `CatalogBox`, `PosterMosaic`, `SectionHeading`, …) and groups the rest in `header/`,
   `footer/`, `faq/`, `plans/`, `row-carousel/`, `genre-carousel/` and `ui/`, where
   `components.json` points the shadcn CLI.
-- `src/components/pages/movies/` has `hero/` (the Movies hero), `detail/` (the movie page:
-  `MovieDetailContent`, which loads the movie, and `hero/`) and `main-catalog/`: `MainCatalog` (in `movies-catalog.tsx`), `GenresRow` and the pieces the
-  rows share, plus one folder per API row (`top-genres-catalog/`, `trending-catalog/`,
-  `new-releases-catalog/`, `must-watch-catalog/`) with its row, carousel, card and skeleton.
+- `src/components/pages/movies/` has `hero/` (the Movies hero), `detail/` (the movie page) and
+  `main-catalog/`. `detail/` keeps `MovieDetailContent` (which loads the movie),
+  `MovieDetailFrame`, `MovieDetailBody` and `MovieDetailSkeleton` at its root, then one folder
+  per section with its skeleton: `hero/`, `description/`, `info/` (the sidebar) and
+  `cast-crew/`. `main-catalog/` has `MainCatalog` (in `movies-catalog.tsx`), `GenresRow` and
+  the pieces the rows share, plus one folder per API row (`top-genres-catalog/`,
+  `trending-catalog/`, `new-releases-catalog/`, `must-watch-catalog/`) with its row, carousel,
+  card and skeleton.
   `pages/home/` keeps `DevicesSection` and `DeviceCard` in `devices/`.
 - A type that other modules import goes in `src/types/`, in a file named after its module
   (`site-config.ts`, `plans.ts`) or the feature it serves (`convert-movie.ts`, the shapes
