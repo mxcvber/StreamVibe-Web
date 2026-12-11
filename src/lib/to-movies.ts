@@ -7,9 +7,9 @@ import type {
 } from "@/api/types"
 import type { Genre } from "@/data/genres"
 import { slugify } from "@/lib/slugify"
-import { tmdbBackdropUrl, tmdbPosterUrl } from "@/lib/tmdb-image"
-import type { MovieHero, MustWatch, NewRelease, TrendingMovie } from "@/types/convert-movie"
-import { formatCount, formatReleaseDate, formatRuntime } from "./format"
+import { tmdbBackdropUrl, tmdbPosterUrl, tmdbProfileUrl } from "@/lib/tmdb-image"
+import type { MovieDetailView, MustWatch, NewRelease, TrendingMovie } from "@/types/convert-movie"
+import { formatCount, formatCountry, formatMoney, formatReleaseDate, formatRuntime } from "./format"
 
 const trendingViews: readonly number[] = [
   1_240_000, 986_000, 874_000, 812_000, 745_000, 690_000, 634_000, 581_000, 527_000, 476_000, 432_000, 389_000, 341_000,
@@ -62,11 +62,61 @@ export function toMustWatch(items: CarouselMustWatch[]): MustWatch[] {
 
 //////////////////////////////////////// Detail Movie ////////////////////////////////////////
 
-/** Maps the API's movie to the poster frame's shape. */
-export function toMovieHero({ title, tagline, backdropPath, posterPath }: MovieDetail): MovieHero {
+export function toMovieDetail(movie: MovieDetail): MovieDetailView {
+  const { title, tagline, backdropPath, posterPath, releaseDate, runtime, budget, revenue } = movie
+
   return {
-    title,
-    tagline,
-    imageUrl: backdropPath ? tmdbBackdropUrl(backdropPath) : tmdbPosterUrl(posterPath, "original"),
+    hero: {
+      title,
+      tagline,
+      imageUrl: backdropPath ? tmdbBackdropUrl(backdropPath) : tmdbPosterUrl(posterPath, "original"),
+    },
+
+    description: movie.overview,
+
+    info: {
+      releaseDate: releaseDate === null ? null : formatReleaseDate(releaseDate, "long"),
+      runtime: runtime === null ? null : formatRuntime(runtime),
+      countries: movie.originCountry.map(formatCountry),
+      ratings: {
+        tmdb: { stars: Math.round(movie.voteAverage) / 2, score: (movie.voteAverage / 2).toFixed(1) },
+        streamVibe:
+          movie.streamVibeRating === null
+            ? null
+            : { stars: Math.round(movie.streamVibeRating * 2) / 2, score: movie.streamVibeRating.toFixed(1) },
+      },
+      genres: movie.genres.map((genre) => genre.name),
+      budget: budget === null ? null : formatMoney(budget),
+      revenue: revenue === null ? null : formatMoney(revenue),
+      homepage: toHomepage(movie.homepage),
+    },
+
+    cast: movie.cast.map(({ id, name, profilePath, character }) => ({
+      id,
+      name,
+      photoUrl: profilePath === null ? null : tmdbProfileUrl(profilePath, "h632"),
+      role: character,
+    })),
+
+    crew: movie.crew.map(({ id, name, profilePath, jobs }) => ({
+      id,
+      name,
+      photoUrl: profilePath === null ? null : tmdbProfileUrl(profilePath, "h632"),
+      role: jobs.join(", ") || null,
+    })),
+  }
+}
+
+// The homepage comes from TMDB, so only an http(s) URL becomes a link.
+function toHomepage(url: string | null) {
+  if (!url) return null
+
+  try {
+    const { href, hostname, protocol } = new URL(url)
+    if (protocol !== "https:" && protocol !== "http:") return null
+
+    return { href, label: hostname.replace(/^www\./, "") }
+  } catch {
+    return null
   }
 }

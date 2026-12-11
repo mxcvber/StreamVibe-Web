@@ -2,14 +2,14 @@ import type { ReactNode } from "react"
 import { Container } from "@/components/shared/container"
 import { cn } from "@/lib/utils"
 
-interface MovieDetailHeroFrameProps {
+interface MovieDetailFrameProps {
   children: ReactNode
   className?: string
 }
 
-export function MovieDetailHeroFrame({ children, className }: MovieDetailHeroFrameProps) {
+export function MovieDetailFrame({ children, className, ...props }: MovieDetailFrameProps) {
   return (
-    <section className="pt-32 lg:pt-34.5 2xl:pt-42.5">
+    <section className="pt-32 lg:pt-34.5 2xl:pt-42.5" {...props}>
       <Container>
         <div
           className={cn(

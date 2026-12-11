@@ -205,4 +205,12 @@
   .catalog-toolbar-item {
     @apply px-3! data-[state=on]:bg-black-15! data-[state=on]:text-foreground 2xl:h-10! 2xl:px-4! 2xl:text-16!;
   }
+
+  .movie-detail-box {
+    @apply flex flex-col rounded-md border border-black-15 bg-black-10 p-5.75 lg:p-9.75 2xl:rounded-lg 2xl:p-12.25;
+  }
+
+  .movie-detail-label {
+    @apply text-14 font-medium text-grey-60 lg:text-16 2xl:text-18;
+  }
 }
